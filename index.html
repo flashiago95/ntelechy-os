@@ -1383,7 +1383,7 @@ const PM={
   retainers:{title:"Retainer Tracker",btn:"",act:null},
 };
 
-function nav(id,el_){
+function _navCore(id,el_){
   document.querySelectorAll(".page").forEach(p=>{p.classList.remove("on");p.style.display="none";});
   document.querySelectorAll(".ni").forEach(n=>n.classList.remove("on"));
   const pg=document.getElementById("page-"+id);
@@ -3036,16 +3036,15 @@ function renderRetainers() {
 // STATE + RENDER HOOKS
 // ═══════════════════════════════════════════════════════════════════
 // Extend nav() to trigger new page renders
-const _origNav = nav;
-function nav(id, el_) {
-  _origNav(id, el_);
-  if (id === 'winloss') renderWinLoss();
-  if (id === 'goals') renderGoals();
-  if (id === 'scorecard') renderScorecard();
-  if (id === 'calculator') calcUpdate();
-  if (id === 'quotes') { if (!_qtItems.length) { _qtItems = [{desc:'',qty:1,rate:0},{desc:'',qty:1,rate:0}]; renderQuoteItems(); } }
-  if (id === 'capacity') renderCapacity();
-  if (id === 'retainers') renderRetainers();
+function nav(id,el_){
+  _navCore(id,el_);
+  if(id==='winloss')renderWinLoss();
+  else if(id==='goals')renderGoals();
+  else if(id==='scorecard')renderScorecard();
+  else if(id==='calculator')calcUpdate();
+  else if(id==='quotes'){if(!_qtItems.length){_qtItems=[{desc:'',qty:1,rate:0},{desc:'',qty:1,rate:0}];renderQuoteItems();}}
+  else if(id==='capacity')renderCapacity();
+  else if(id==='retainers')renderRetainers();
 }
 
 </script>
