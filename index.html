@@ -370,6 +370,69 @@ select option{background:var(--bg3);}
   .date-chip { display: none; }
   .tb-r { gap: 6px; }
 }
+
+/* ─── CLIENT PROFILES ─────────────────────────────────────── */
+.cl-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:18px;cursor:pointer;transition:all .18s;position:relative;overflow:hidden;}
+.cl-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--ac);transform:scaleX(0);transition:transform .2s;transform-origin:left;}
+.cl-card:hover{border-color:var(--ac);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.3);}
+.cl-card:hover::before{transform:scaleX(1);}
+.cl-avatar{width:44px;height:44px;border-radius:10px;background:var(--acd);display:flex;align-items:center;justify-content:center;font-family:'Montserrat',sans-serif;font-size:16px;font-weight:800;color:var(--ac2);flex-shrink:0;}
+.cl-name{font-size:14px;font-weight:700;color:var(--white);line-height:1.3;}
+.cl-contact{font-size:11px;color:var(--muted);margin-top:2px;}
+.cl-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px;}
+.cl-stat{background:var(--bg3);border-radius:5px;padding:6px 10px;text-align:center;}
+.cl-stat-n{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:700;color:var(--ac2);}
+.cl-stat-l{font-size:8px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-top:1px;}
+/* Project detail */
+.deliverable-row{display:flex;align-items:center;gap:9px;padding:8px 10px;background:var(--bg3);border-radius:5px;margin-bottom:6px;border:1px solid var(--border);}
+.deliverable-row.approved{border-color:var(--gd);background:rgba(34,197,94,.06);}
+.deliv-cb{width:18px;height:18px;border:2px solid var(--bord2);border-radius:4px;flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:10px;transition:all .15s;}
+.deliv-cb.on{background:var(--green);border-color:var(--green);color:#fff;}
+.deliv-text{flex:1;font-size:12.5px;line-height:1.4;}
+.deliv-text.approved-text{text-decoration:line-through;color:var(--muted);}
+.deliv-del{background:none;border:none;color:var(--muted);cursor:pointer;font-size:14px;padding:2px 4px;border-radius:3px;transition:all .15s;}
+.deliv-del:hover{color:var(--red);background:var(--rd);}
+/* Comms log */
+.comm-item{padding:11px 0;border-bottom:1px solid var(--border);}
+.comm-item:last-child{border-bottom:none;}
+.comm-action-chip{background:var(--od);color:var(--orange);border-radius:3px;padding:2px 7px;font-size:9px;font-weight:700;margin-top:5px;display:inline-block;}
+/* Drive link */
+.drive-btn{display:inline-flex;align-items:center;gap:6px;background:var(--bd);color:var(--blue);border-radius:5px;padding:6px 11px;font-size:11.5px;font-weight:600;text-decoration:none;border:1px solid rgba(96,165,250,.25);transition:all .15s;}
+.drive-btn:hover{background:rgba(96,165,250,.15);border-color:var(--blue);}
+/* Pct slider style */
+input[type=range]{height:4px;border-radius:2px;outline:none;border:none;background:var(--bg5);cursor:pointer;}
+input[type=range]::-webkit-slider-thumb{width:14px;height:14px;border-radius:50%;background:var(--ac2);cursor:pointer;}
+
+/* ─── NEW FEATURES CSS ─────────────────────────────────────── */
+.goal-row{display:grid;grid-template-columns:1fr 120px 80px;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);}
+.goal-row:last-child{border-bottom:none;}
+.goal-bar{height:7px;background:var(--bg5);border-radius:4px;overflow:hidden;}
+.goal-fill{height:100%;border-radius:4px;transition:width .5s cubic-bezier(.4,0,.2,1);}
+.sc-kpi{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:14px 16px;}
+.sc-kpi-val{font-family:"JetBrains Mono",monospace;font-size:26px;font-weight:700;color:var(--white);line-height:1;}
+.sc-kpi-lbl{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-top:4px;}
+.sc-kpi-sub{font-size:11px;color:var(--muted);margin-top:6px;}
+.sc-kpi.on-target .sc-kpi-val{color:var(--green);}
+.sc-kpi.off-target .sc-kpi-val{color:var(--red);}
+.qt-item{display:grid;grid-template-columns:1fr 90px 90px 28px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);}
+.qt-item:last-child{border-bottom:none;}
+.qt-item input{background:var(--bg3);border:1px solid var(--bord2);border-radius:4px;padding:5px 8px;color:var(--off);font-size:12px;width:100%;}
+.cap-row{display:grid;grid-template-columns:160px 1fr 70px 80px;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);}
+.cap-row:last-child{border-bottom:none;}
+.cap-bar{height:8px;background:var(--bg5);border-radius:4px;overflow:hidden;}
+.cap-fill{height:100%;border-radius:4px;transition:width .4s;}
+.ret-row{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:14px;margin-bottom:8px;}
+.ret-row.expiring-soon{border-color:var(--red);background:var(--rd);}
+.ret-row.expiring-warn{border-color:var(--orange);background:var(--od);}
+.reason-bar{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.reason-bar-fill{height:6px;border-radius:3px;}
+.wl-won{color:var(--green);}
+.wl-lost{color:var(--red);}
+.calc-result-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);}
+.calc-result-row:last-child{border-bottom:none;}
+.calc-final{background:var(--acd);border:1px solid var(--ac);border-radius:8px;padding:16px;margin-top:14px;text-align:center;}
+.calc-final-price{font-family:"JetBrains Mono",monospace;font-size:32px;font-weight:700;color:var(--ac2);}
+.calc-final-lbl{font-size:11px;color:var(--muted);margin-top:4px;}
 </style>
 </head>
 <body>
@@ -388,6 +451,9 @@ select option{background:var(--bg3);}
     <div class="ni" data-page="contacts"><span class="ni-ic">◉</span>Contacts</div>
     <div class="ni" data-page="proposals"><span class="ni-ic">◧</span>Proposals</div>
     <div class="ni" data-page="referrals"><span class="ni-ic">◎</span>Referrals</div>
+    <div class="ni" data-page="winloss"><span class="ni-ic">◈</span>Win/Loss</div>
+    <div class="ni" data-page="goals"><span class="ni-ic">◎</span>Goals</div>
+    <div class="ni" data-page="scorecard"><span class="ni-ic">◉</span>Scorecard</div>
     <div class="ng">Delivery</div>
     <div class="ni" data-page="projects"><span class="ni-ic">◧</span>Projects</div>
     <div class="ni" data-page="clients"><span class="ni-ic">◎</span>Clients</div>
@@ -395,9 +461,13 @@ select option{background:var(--bg3);}
     <div class="ng">Operations</div>
     <div class="ni" data-page="tasks"><span class="ni-ic">✦</span>Tasks</div>
     <div class="ni" data-page="meetings"><span class="ni-ic">◷</span>Meetings</div>
+    <div class="ni" data-page="capacity"><span class="ni-ic">◧</span>Capacity</div>
+    <div class="ni" data-page="retainers"><span class="ni-ic">◎</span>Retainers</div>
     <div class="ni" data-page="content"><span class="ni-ic">◈</span>Content Cal</div>
     <div class="ng">Finance</div>
     <div class="ni" data-page="finance"><span class="ni-ic">◈</span>Invoices</div>
+    <div class="ni" data-page="quotes"><span class="ni-ic">◧</span>Quote Builder</div>
+    <div class="ni" data-page="calculator"><span class="ni-ic">◉</span>Pricing Calc</div>
     <div class="ni" data-page="expenses"><span class="ni-ic">◉</span>Expenses</div>
     <div class="ni" data-page="report"><span class="ni-ic">◫</span>Monthly Report</div>
     <div class="ng">Playbook</div>
@@ -415,6 +485,10 @@ select option{background:var(--bg3);}
     <div class="pg-title" id="pgTitle">Dashboard</div>
     <div class="tb-r">
       <div class="date-chip" id="dateChip"></div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <button class="btn btn-ghost btn-sm" onclick="exportData()" title="Export all data as JSON backup">&#x2B07; Export</button>
+        <label class="btn btn-ghost btn-sm" style="cursor:pointer;margin:0" title="Import data from JSON backup">&#x2B06; Import<input type="file" id="import-file" accept=".json" onchange="importData(event)" style="display:none"/></label>
+      </div>
       <button class="btn btn-ac" id="topBtn" onclick="topAct()">+ Add Deal</button>
     </div>
   </div>
@@ -494,12 +568,86 @@ select option{background:var(--bg3);}
     </div>
 
     <!-- CLIENTS -->
+    <!-- CLIENT PROFILES -->
     <div class="page" id="page-clients">
-      <div class="sh mb16"><div class="sh-t">Clients</div></div>
-      <div class="card"><div class="tw"><table>
-        <thead><tr><th>Client</th><th>Type</th><th>Service</th><th>Value</th><th>Status</th><th>Since</th></tr></thead>
-        <tbody id="t-clients"></tbody>
-      </table></div></div>
+      <!-- LIST VIEW -->
+      <div id="clients-list-view">
+        <div class="sh mb16">
+          <div><div class="sh-t">Client Profiles</div><div class="muted small mt4" id="cl-count">0 clients</div></div>
+          <div class="flex aic g8">
+            <div class="srch"><input type="text" id="cl-search" placeholder="Search clients..." oninput="renderClients()"/></div>
+            <button class="btn btn-ac btn-sm" onclick="openM('m-client')">+ Add Client</button>
+          </div>
+        </div>
+        <div class="g3" id="clients-grid"></div>
+      </div>
+      <!-- PROFILE VIEW (single client) -->
+      <div id="clients-profile-view" style="display:none">
+        <div class="sh mb16">
+          <div class="flex aic g10">
+            <button class="btn btn-ghost btn-sm" onclick="closeClientProfile()">← Back</button>
+            <div>
+              <div class="sh-t" id="cp-name"></div>
+              <div class="muted small mt4" id="cp-sub"></div>
+            </div>
+          </div>
+          <div class="flex aic g8">
+            <button class="btn btn-ghost btn-sm" onclick="openEditClient()">✎ Edit</button>
+            <button class="btn btn-ac btn-sm" onclick="openNewProjectForClient()">+ New Project</button>
+          </div>
+        </div>
+        <!-- Profile tabs -->
+        <div class="tabs" id="cp-tabs">
+          <div class="tab on" onclick="cpTab('overview',this)">Overview</div>
+          <div class="tab" onclick="cpTab('projects',this)">Projects</div>
+          <div class="tab" onclick="cpTab('comms',this)">Comms Log</div>
+          <div class="tab" onclick="cpTab('invoices',this)">Invoices</div>
+        </div>
+        <!-- Overview tab -->
+        <div id="cp-overview">
+          <div class="g2 mb14">
+            <div class="card">
+              <div class="card-lbl">// Client Info</div>
+              <div id="cp-info-body"></div>
+            </div>
+            <div class="card">
+              <div class="card-lbl">// Quick Stats</div>
+              <div id="cp-stats-body"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-lbl">// Active Projects</div>
+            <div id="cp-active-projects"></div>
+          </div>
+        </div>
+        <!-- Projects tab -->
+        <div id="cp-projects" style="display:none">
+          <div class="flex jb aic mb12">
+            <div class="muted small" id="cp-proj-count"></div>
+            <button class="btn btn-ac btn-sm" onclick="openNewProjectForClient()">+ New Project</button>
+          </div>
+          <div id="cp-proj-list"></div>
+        </div>
+        <!-- Comms tab -->
+        <div id="cp-comms" style="display:none">
+          <div class="flex jb aic mb12">
+            <div class="muted small">Log every call, WhatsApp, or email</div>
+            <button class="btn btn-ac btn-sm" onclick="openComm()">+ Log Comms</button>
+          </div>
+          <div id="cp-comms-list"></div>
+        </div>
+        <!-- Invoices tab -->
+        <div id="cp-invoices" style="display:none">
+          <div class="flex jb aic mb12">
+            <div id="cp-inv-summary" class="muted small"></div>
+            <button class="btn btn-ac btn-sm" onclick="openInvForClient()">+ Add Invoice</button>
+          </div>
+          <div class="card"><div class="tw"><table>
+            <thead><tr><th>Description</th><th>Type</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead>
+            <tbody id="cp-inv-table"></tbody>
+          </table></div></div>
+        </div>
+      </div>
     </div>
 
     <!-- TASKS -->
@@ -720,6 +868,179 @@ select option{background:var(--bg3);}
       <div id="report-body"><div class="empty"><div class="ei">◫</div>Select a month above to generate report</div></div>
     </div>
 
+
+    <!-- WIN/LOSS ANALYSIS -->
+    <div class="page" id="page-winloss">
+      <div class="sh mb16">
+        <div><div class="sh-t">Win / Loss Analysis</div><div class="muted small mt4">Understand why you win and why you lose — patterns become strategy</div></div>
+        <button class="btn btn-ac btn-sm" onclick="openM('m-winloss')">+ Log Decision</button>
+      </div>
+      <div class="g4 mb16">
+        <div class="stat"><div class="sl">Total Logged</div><div class="sv ac" id="wl-tot">0</div></div>
+        <div class="stat"><div class="sl">Win Rate</div><div class="sv gr" id="wl-rate">0%</div></div>
+        <div class="stat"><div class="sl">Avg Deal Won</div><div class="sv ac" id="wl-avg-w">R0</div></div>
+        <div class="stat"><div class="sl">Avg Deal Lost</div><div class="sv re" id="wl-avg-l">R0</div></div>
+      </div>
+      <div class="g2 mb16">
+        <div class="card"><div class="card-lbl">// Top Win Reasons</div><div id="wl-win-reasons"></div></div>
+        <div class="card"><div class="card-lbl">// Top Loss Reasons</div><div id="wl-loss-reasons"></div></div>
+      </div>
+      <div class="card"><div class="card-lbl">// All Decisions</div>
+        <div class="tw"><table>
+          <thead><tr><th>Client</th><th>Service</th><th>Value</th><th>Outcome</th><th>Reason</th><th>Date</th><th></th></tr></thead>
+          <tbody id="t-winloss"></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- GOALS & TARGETS -->
+    <div class="page" id="page-goals">
+      <div class="sh mb16">
+        <div><div class="sh-t">Goals & Targets</div><div class="muted small mt4">Set monthly targets — what gets measured gets done</div></div>
+        <button class="btn btn-ghost btn-sm" onclick="openM('m-goals')">✎ Edit Goals</button>
+      </div>
+      <div id="goals-body"></div>
+    </div>
+
+    <!-- AGENCY SCORECARD -->
+    <div class="page" id="page-scorecard">
+      <div class="sh mb16">
+        <div><div class="sh-t">Agency Scorecard</div><div class="muted small mt4">Your weekly KPIs — pulled live from everything in your OS</div></div>
+        <div class="flex aic g8">
+          <select id="sc-period" onchange="renderScorecard()" style="width:auto;font-size:11px;padding:5px 9px">
+            <option value="7">Last 7 days</option>
+            <option value="30" selected>Last 30 days</option>
+            <option value="90">Last 90 days</option>
+          </select>
+        </div>
+      </div>
+      <div id="scorecard-body"></div>
+    </div>
+
+    <!-- QUOTE BUILDER -->
+    <div class="page" id="page-quotes">
+      <div class="sh mb16">
+        <div><div class="sh-t">Quote Builder</div><div class="muted small mt4">Build itemised quotes — then save as an invoice or copy to clipboard</div></div>
+        <button class="btn btn-ac btn-sm" onclick="newQuote()">+ New Quote</button>
+      </div>
+      <div class="g2">
+        <div>
+          <div class="card mb12">
+            <div class="card-lbl">// Quote Details</div>
+            <div class="fg mb10"><label>Client</label><input id="qt-client" placeholder="Client name" list="client-datalist"/></div>
+            <div class="fg mb10"><label>Quote Title / Description</label><input id="qt-title" placeholder="e.g. Brand Identity Package"/></div>
+            <div class="fr mb10">
+              <div class="fg"><label>Valid Until</label><input type="date" id="qt-valid"/></div>
+              <div class="fg"><label>VAT %</label><input type="number" id="qt-vat" value="0" min="0" max="100" placeholder="15"/></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="flex jb aic mb10">
+              <div class="card-lbl" style="margin:0">// Line Items</div>
+              <button class="btn btn-ghost btn-xs" onclick="addLineItem()">+ Add Item</button>
+            </div>
+            <div id="qt-items"></div>
+            <div style="border-top:1px solid var(--border);margin-top:10px;padding-top:10px">
+              <div class="fr-row"><span class="muted">Subtotal</span><span class="mono" id="qt-subtotal">R0</span></div>
+              <div class="fr-row" id="qt-vat-row" style="display:none"><span class="muted">VAT</span><span class="mono" id="qt-vat-amt">R0</span></div>
+              <div class="fr-row" style="border-top:1px solid var(--border);padding-top:8px;margin-top:8px">
+                <span class="bold" style="font-size:14px">Total</span>
+                <span class="mono bold" style="font-size:16px;color:var(--ac2)" id="qt-total">R0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="flex jb aic mb12">
+            <div class="card-lbl" style="margin:0">// Quote Preview</div>
+            <div class="flex g8">
+              <button class="btn btn-ghost btn-sm" onclick="copyQuote()">📋 Copy</button>
+              <button class="btn btn-ac btn-sm" onclick="saveQuoteAsInvoice()">→ Save as Invoice</button>
+            </div>
+          </div>
+          <div id="qt-preview" style="font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:1.8;color:var(--off);white-space:pre-wrap;background:var(--bg3);border-radius:6px;padding:16px;min-height:300px"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRICING CALCULATOR -->
+    <div class="page" id="page-calculator">
+      <div class="sh mb16">
+        <div><div class="sh-t">Pricing Calculator</div><div class="muted small mt4">Calculate project price from hours and costs — know your margin before you quote</div></div>
+      </div>
+      <div class="g2">
+        <div class="card">
+          <div class="card-lbl">// Project Inputs</div>
+          <div class="fg mb10"><label>Service Type</label>
+            <select id="calc-svc" onchange="calcUpdate()">
+              <option value="0">Custom (enter rate below)</option>
+              <option value="1500">Branding — R1,500/hr</option>
+              <option value="1200">Web Design — R1,200/hr</option>
+              <option value="800">Social Media — R800/hr</option>
+              <option value="1000">Google Ads — R1,000/hr</option>
+              <option value="1800">Video Production — R1,800/hr</option>
+              <option value="2000">Software Dev — R2,000/hr</option>
+              <option value="1400">AI Visual Content — R1,400/hr</option>
+            </select>
+          </div>
+          <div class="fr mb10">
+            <div class="fg"><label>Hourly Rate (R)</label><input type="number" id="calc-rate" value="1500" oninput="calcUpdate()" placeholder="1500"/></div>
+            <div class="fg"><label>Estimated Hours</label><input type="number" id="calc-hours" value="20" oninput="calcUpdate()" placeholder="20"/></div>
+          </div>
+          <div class="fr mb10">
+            <div class="fg"><label>Direct Costs (R) <span class="muted" style="font-weight:400;text-transform:none;letter-spacing:0;font-size:10px">tools, freelancers</span></label><input type="number" id="calc-costs" value="0" oninput="calcUpdate()" placeholder="0"/></div>
+            <div class="fg"><label>Desired Margin %</label><input type="number" id="calc-margin" value="40" oninput="calcUpdate()" min="0" max="100" placeholder="40"/></div>
+          </div>
+          <div class="fg mb10"><label>Complexity Multiplier</label>
+            <select id="calc-complexity" onchange="calcUpdate()">
+              <option value="1">Standard (×1.0)</option>
+              <option value="1.25">Complex (×1.25)</option>
+              <option value="1.5">High Complexity (×1.5)</option>
+              <option value="0.8">Simple / Repeat (×0.8)</option>
+            </select>
+          </div>
+          <div class="fg mb10"><label>Rush Multiplier</label>
+            <select id="calc-rush" onchange="calcUpdate()">
+              <option value="1">Standard timeline (×1.0)</option>
+              <option value="1.25">Rush — 2 weeks (×1.25)</option>
+              <option value="1.5">Urgent — 1 week (×1.5)</option>
+            </select>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-lbl">// Pricing Breakdown</div>
+          <div id="calc-result"></div>
+          <div style="margin-top:16px;padding:14px;background:var(--bg3);border-radius:8px;border:1px solid var(--border)">
+            <div class="card-lbl mb10" style="margin:0 0 10px">// NTelechy Standard Rates</div>
+            <div class="fr-row"><span class="muted small">Social Media Management</span><span class="mono small">R4,500–R14,500/mo</span></div>
+            <div class="fr-row"><span class="muted small">Google Ads Management</span><span class="mono small">R3,500–R8,000/mo</span></div>
+            <div class="fr-row"><span class="muted small">Retainer Target</span><span class="mono small" style="color:var(--ac2)">R18,000/mo</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAPACITY PLANNER -->
+    <div class="page" id="page-capacity">
+      <div class="sh mb16">
+        <div><div class="sh-t">Capacity Planner</div><div class="muted small mt4">See Nigel's workload at a glance — catch overload before it hits delivery</div></div>
+      </div>
+      <div id="capacity-body"></div>
+    </div>
+
+    <!-- RETAINER TRACKER -->
+    <div class="page" id="page-retainers">
+      <div class="sh mb16">
+        <div><div class="sh-t">Retainer Tracker</div><div class="muted small mt4">Never miss a renewal — flag expiring retainers 30, 60, and 90 days out</div></div>
+      </div>
+      <div class="g3 mb16">
+        <div class="stat"><div class="sl">Active Retainers</div><div class="sv ac" id="ret-active">0</div></div>
+        <div class="stat"><div class="sl">Monthly MRR</div><div class="sv gr" id="ret-mrr">R0</div></div>
+        <div class="stat"><div class="sl">Expiring Soon</div><div class="sv or" id="ret-expiring">0</div></div>
+      </div>
+      <div id="retainers-body"></div>
+    </div>
+
     <!-- SOPs -->
     <div class="page" id="page-sops">
       <div class="sh mb16"><div><div class="sh-t">SOPs &amp; Templates</div><div class="muted small mt4">Click any card to expand the full process</div></div></div>
@@ -762,13 +1083,37 @@ select option{background:var(--bg3);}
   <div class="flex g8 mt8" style="justify-content:flex-end"><button class="btn btn-ghost" onclick="closeM('m-deal-notes')">Close</button><button class="btn btn-ac" onclick="saveDealNote()">Add Note →</button></div>
 </div></div>
 
-<div class="overlay" id="m-project"><div class="modal">
-  <div class="mh"><div class="mt">New <span>Project</span></div><button class="mx" onclick="closeM('m-project')">×</button></div>
-  <div class="fr"><div class="fg"><label>Project Name</label><input id="p-nm" placeholder="e.g. Khumalo Brand Refresh"/></div><div class="fg"><label>Client</label><input id="p-cl" placeholder="Client name"/></div></div>
+<div class="overlay" id="m-project"><div class="modal" style="width:600px">
+  <div class="mh">
+    <div class="mt"><span id="m-proj-title">New</span> <span>Project</span></div>
+    <div class="flex aic g8">
+      <select id="p-tpl" onchange="applyTemplate()" style="width:auto;font-size:11px;padding:4px 8px;background:var(--bg3);border:1px solid var(--bord2);color:var(--muted);border-radius:4px">
+        <option value="">Use template...</option>
+      </select>
+      <button class="mx" onclick="closeM('m-project')">×</button>
+    </div>
+  </div>
+  <div class="fr"><div class="fg"><label>Project Name</label><input id="p-nm" placeholder="e.g. Khumalo Brand Refresh"/></div><div class="fg"><label>Client</label><input id="p-cl" placeholder="Client name" list="client-datalist"/><datalist id="client-datalist"></datalist></div></div>
   <div class="fr"><div class="fg"><label>Service</label><select id="p-sv"><option>Branding</option><option>Web Design</option><option>Social Media</option><option>Google Ads</option><option>Video</option><option>Software Dev</option><option>AI Visual Content</option><option>Full Package</option></select></div><div class="fg"><label>Status</label><select id="p-st"><option>Briefing</option><option>In Progress</option><option>Client Review</option><option>Revisions</option><option>Final Delivery</option><option>Complete</option></select></div></div>
   <div class="fr"><div class="fg"><label>Value (R)</label><input type="number" id="p-vl" placeholder="15000"/></div><div class="fg"><label>Deadline</label><input type="date" id="p-dl"/></div></div>
-  <div class="fg"><label>Deliverables / Notes</label><textarea id="p-nt" placeholder="Key deliverables..."></textarea></div>
-  <div class="flex g8 mt8" style="justify-content:flex-end"><button class="btn btn-ghost" onclick="closeM('m-project')">Cancel</button><button class="btn btn-ac" onclick="saveProj()">Add Project →</button></div>
+  <div class="fg"><label>Google Drive Link</label><input id="p-drive" placeholder="https://drive.google.com/drive/folders/..." type="url"/></div>
+  <div class="fg"><label>Progress %</label>
+    <div class="flex aic g10 mt4">
+      <input type="range" id="p-pct" min="0" max="100" value="0" oninput="el('p-pct-lbl').textContent=this.value+'%'" style="flex:1;accent-color:var(--ac)"/>
+      <span id="p-pct-lbl" class="mono" style="font-size:12px;color:var(--ac2);min-width:36px">0%</span>
+    </div>
+  </div>
+  <div class="fg">
+    <label>Deliverables <span class="muted" style="font-weight:400;letter-spacing:0;text-transform:none;font-size:10px">— one per line, check off when approved</span></label>
+    <textarea id="p-nt" placeholder="Logo files (AI, PNG, SVG)&#10;Brand guidelines PDF&#10;Business card design&#10;Letterhead design" style="min-height:90px"></textarea>
+  </div>
+  <div class="fg"><label>Internal Notes</label><textarea id="p-notes2" placeholder="Brief notes, client preferences, references..." style="min-height:60px"></textarea></div>
+  <input type="hidden" id="p-edit-id" value=""/>
+  <div class="flex g8 mt8" style="justify-content:flex-end">
+    <button class="btn btn-ghost" onclick="closeM('m-project')">Cancel</button>
+    <button class="btn btn-ghost btn-sm" onclick="saveAsTemplate()" style="color:var(--ac2);border-color:var(--acd)">💾 Save as Template</button>
+    <button class="btn btn-ac" onclick="saveProj()">Save Project →</button>
+  </div>
 </div></div>
 
 <div class="overlay" id="m-invoice"><div class="modal">
@@ -843,6 +1188,148 @@ select option{background:var(--bg3);}
   <div class="flex g8 mt8" style="justify-content:flex-end"><button class="btn btn-ghost" onclick="closeM('m-post')">Cancel</button><button class="btn btn-ac" onclick="savePost()">Schedule →</button></div>
 </div></div>
 
+
+<!-- CLIENT MODAL -->
+<div class="overlay" id="m-client"><div class="modal" style="width:580px">
+  <div class="mh"><div class="mt"><span id="m-cl-title">New</span> <span>Client Profile</span></div><button class="mx" onclick="closeM('m-client')">×</button></div>
+  <div class="fr"><div class="fg"><label>Company / Client Name</label><input id="cl-nm" placeholder="e.g. Khumalo Holdings"/></div><div class="fg"><label>Contact Person</label><input id="cl-contact" placeholder="Full name"/></div></div>
+  <div class="fr"><div class="fg"><label>Email</label><input type="email" id="cl-email" placeholder="hello@company.com"/></div><div class="fg"><label>Phone / WhatsApp</label><input id="cl-phone" placeholder="+27 XX XXX XXXX"/></div></div>
+  <div class="fr"><div class="fg"><label>Client Type</label><select id="cl-type"><option>SME</option><option>Corporate</option><option>NGO</option><option>Startup</option></select></div><div class="fg"><label>Primary Service</label><select id="cl-svc"><option>Branding</option><option>Web Design</option><option>Social Media</option><option>Google Ads</option><option>Video</option><option>Software Dev</option><option>AI Visual Content</option><option>Full Package</option><option>Retainer</option></select></div></div>
+  <div class="fr"><div class="fg"><label>Retainer / Contract Start</label><input type="date" id="cl-start"/></div><div class="fg"><label>Monthly Retainer (R)</label><input type="number" id="cl-retainer" placeholder="0"/></div></div>
+  <div class="fg"><label>Address / Location</label><input id="cl-addr" placeholder="Sandton, Johannesburg"/></div>
+  <div class="fg"><label>Client Notes</label><textarea id="cl-notes" placeholder="Key context, preferences, how you got them..." style="min-height:65px"></textarea></div>
+  <input type="hidden" id="cl-edit-id" value=""/>
+  <div class="flex g8 mt8" style="justify-content:flex-end"><button class="btn btn-ghost" onclick="closeM('m-client')">Cancel</button><button class="btn btn-ac" onclick="saveClient()">Save Client →</button></div>
+</div></div>
+
+<!-- COMMS LOG MODAL -->
+<div class="overlay" id="m-comm"><div class="modal" style="width:480px">
+  <div class="mh"><div class="mt">Log <span>Communication</span></div><button class="mx" onclick="closeM('m-comm')">×</button></div>
+  <div class="fr"><div class="fg"><label>Type</label><select id="comm-type"><option>📞 Call</option><option>💬 WhatsApp</option><option>📧 Email</option><option>🤝 Meeting</option><option>📝 Note</option></select></div><div class="fg"><label>Date</label><input type="date" id="comm-dt"/></div></div>
+  <div class="fg"><label>Summary</label><textarea id="comm-note" placeholder="What was discussed? Any commitments made? Next steps?" style="min-height:80px"></textarea></div>
+  <div class="fg"><label>Next Action (optional)</label><input id="comm-action" placeholder="e.g. Send revised quote by Friday"/></div>
+  <input type="hidden" id="comm-client-id" value=""/>
+  <div class="flex g8 mt8" style="justify-content:flex-end"><button class="btn btn-ghost" onclick="closeM('m-comm')">Cancel</button><button class="btn btn-ac" onclick="saveComm()">Log →</button></div>
+</div></div>
+
+<!-- PROJECT DETAIL MODAL (view/edit a project inline) -->
+<div class="overlay" id="m-proj-detail"><div class="modal" style="width:640px;max-height:88vh">
+  <div class="mh">
+    <div>
+      <div class="mt" id="pd-title">Project</div>
+      <div class="muted small mt4" id="pd-sub"></div>
+    </div>
+    <div class="flex aic g8">
+      <button class="btn btn-ghost btn-sm" onclick="editProjFromDetail()">✎ Edit</button>
+      <button class="mx" onclick="closeM('m-proj-detail')">×</button>
+    </div>
+  </div>
+  <!-- Status + progress -->
+  <div class="flex aic g10 mb14" style="flex-wrap:wrap">
+    <div id="pd-status-badge"></div>
+    <div class="flex aic g8" style="flex:1;min-width:200px">
+      <input type="range" id="pd-pct-slider" min="0" max="100" value="0"
+        oninput="updateProjPct(this.value)"
+        style="flex:1;accent-color:var(--ac)"/>
+      <span id="pd-pct-label" class="mono" style="font-size:12px;color:var(--ac2);min-width:36px">0%</span>
+    </div>
+  </div>
+  <!-- Drive link -->
+  <div id="pd-drive-wrap" class="mb14" style="display:none">
+    <a id="pd-drive-link" href="#" target="_blank" rel="noopener"
+      style="display:inline-flex;align-items:center;gap:6px;background:var(--bd);color:var(--blue);border-radius:5px;padding:7px 12px;font-size:12px;font-weight:600;text-decoration:none;border:1px solid rgba(96,165,250,.2)">
+      📁 Open in Google Drive
+    </a>
+  </div>
+  <!-- Deliverables checklist -->
+  <div class="mb14">
+    <div class="flex jb aic mb8">
+      <div class="card-lbl" style="margin:0">// Deliverables</div>
+      <button class="btn btn-ghost btn-xs" onclick="addDeliverable()">+ Add</button>
+    </div>
+    <div id="pd-deliverables"></div>
+  </div>
+  <!-- Notes (editable) -->
+  <div class="mb14">
+    <div class="flex jb aic mb8">
+      <div class="card-lbl" style="margin:0">// Notes</div>
+      <button class="btn btn-ghost btn-xs" id="pd-note-edit-btn" onclick="toggleNoteEdit()">✎ Edit</button>
+    </div>
+    <div id="pd-notes-display" style="font-size:12.5px;line-height:1.7;color:var(--off)"></div>
+    <textarea id="pd-notes-edit" style="display:none;width:100%;background:var(--bg3);border:1px solid var(--ac);border-radius:5px;padding:10px;color:var(--off);font-family:'Inter',sans-serif;font-size:12.5px;min-height:90px;outline:none;resize:vertical" oninput="autoSaveNotes()"></textarea>
+  </div>
+  <!-- Status history -->
+  <div>
+    <div class="card-lbl mb8">// Status History</div>
+    <div id="pd-history" style="max-height:120px;overflow-y:auto"></div>
+  </div>
+  <input type="hidden" id="pd-proj-id" value=""/>
+</div></div>
+
+<!-- WIN/LOSS MODAL -->
+<div class="overlay" id="m-winloss"><div class="modal" style="width:500px">
+  <div class="mh"><div class="mt">Log <span>Win / Loss</span></div><button class="mx" onclick="closeM('m-winloss')">×</button></div>
+  <div class="fr">
+    <div class="fg"><label>Client / Prospect</label><input id="wl-client" placeholder="Company name"/></div>
+    <div class="fg"><label>Service</label><select id="wl-svc"><option>Branding</option><option>Web Design</option><option>Social Media</option><option>Google Ads</option><option>Video</option><option>Software Dev</option><option>AI Visual Content</option><option>Full Package</option></select></div>
+  </div>
+  <div class="fr">
+    <div class="fg"><label>Deal Value (R)</label><input type="number" id="wl-value" placeholder="0"/></div>
+    <div class="fg"><label>Outcome</label>
+      <select id="wl-outcome">
+        <option value="Won">Won ✓</option>
+        <option value="Lost">Lost ✗</option>
+        <option value="No Decision">No Decision</option>
+        <option value="Ghosted">Ghosted</option>
+      </select>
+    </div>
+  </div>
+  <div class="fg"><label>Primary Reason</label>
+    <select id="wl-reason">
+      <option>Price too high</option>
+      <option>Price competitive / won on price</option>
+      <option>Won on quality / portfolio</option>
+      <option>Won on relationship</option>
+      <option>Went with bigger agency</option>
+      <option>Went with cheaper freelancer</option>
+      <option>Client budget cut</option>
+      <option>Project postponed</option>
+      <option>Wrong fit / scope</option>
+      <option>Referral closed it</option>
+      <option>Speed of response</option>
+      <option>Other</option>
+    </select>
+  </div>
+  <div class="fg"><label>Notes</label><textarea id="wl-notes" placeholder="Any extra context — what could have changed the outcome?" style="min-height:65px"></textarea></div>
+  <div class="fg"><label>Date</label><input type="date" id="wl-date"/></div>
+  <div class="flex g8 mt8" style="justify-content:flex-end"><button class="btn btn-ghost" onclick="closeM('m-winloss')">Cancel</button><button class="btn btn-ac" onclick="saveWinLoss()">Log →</button></div>
+</div></div>
+
+<!-- GOALS MODAL -->
+<div class="overlay" id="m-goals"><div class="modal" style="width:480px">
+  <div class="mh"><div class="mt">Edit <span>Monthly Goals</span></div><button class="mx" onclick="closeM('m-goals')">×</button></div>
+  <div class="card-lbl mb10">// Revenue</div>
+  <div class="fr mb12">
+    <div class="fg"><label>Revenue Target (R)</label><input type="number" id="g-rev" placeholder="60000"/></div>
+    <div class="fg"><label>MRR Target (R)</label><input type="number" id="g-mrr" placeholder="18000"/></div>
+  </div>
+  <div class="card-lbl mb10">// Sales Activity</div>
+  <div class="fr mb12">
+    <div class="fg"><label>Cold Emails / Month</label><input type="number" id="g-emails" placeholder="100"/></div>
+    <div class="fg"><label>Discovery Calls / Month</label><input type="number" id="g-calls" placeholder="10"/></div>
+  </div>
+  <div class="fr mb12">
+    <div class="fg"><label>Proposals / Month</label><input type="number" id="g-proposals" placeholder="5"/></div>
+    <div class="fg"><label>Deals Closed / Month</label><input type="number" id="g-deals" placeholder="2"/></div>
+  </div>
+  <div class="card-lbl mb10">// Delivery</div>
+  <div class="fr mb12">
+    <div class="fg"><label>Max Active Projects (Nigel)</label><input type="number" id="g-capacity" placeholder="6"/></div>
+    <div class="fg"><label>Retainer Clients Target</label><input type="number" id="g-retainers" placeholder="3"/></div>
+  </div>
+  <div class="flex g8 mt8" style="justify-content:flex-end"><button class="btn btn-ghost" onclick="closeM('m-goals')">Cancel</button><button class="btn btn-ac" onclick="saveGoals()">Save Goals →</button></div>
+</div></div>
+
 <div class="overlay" id="m-confirm"><div class="confirm-box">
   <h3 id="conf-title">Delete this item?</h3>
   <p id="conf-msg">This action cannot be undone.</p>
@@ -852,7 +1339,7 @@ select option{background:var(--bg3);}
 <div class="toast" id="toast"></div>
 
 <script>
-const S={deals:[],projects:[],invoices:[],expenses:[],monMeetings:[],friMeetings:[],tasks:[],proposals:[],referrals:[],health:[],posts:[],activity:[]};
+const S={deals:[],projects:[],invoices:[],expenses:[],monMeetings:[],friMeetings:[],tasks:[],proposals:[],referrals:[],health:[],posts:[],clients:[],winloss:[],activity:[]};
 const STAGES=["New Lead","First Contact Made","Discovery Call Booked","Proposal Sent","Negotiating","Nurture","Closed Won","Closed Lost"];
 const SC={"New Lead":"b-mu","First Contact Made":"b-bl","Discovery Call Booked":"b-pu","Proposal Sent":"b-or","Negotiating":"b-ac","Nurture":"b-ye","Closed Won":"b-gr","Closed Lost":"b-re"};
 const PC={"Briefing":"b-bl","In Progress":"b-ac","Client Review":"b-or","Revisions":"b-pu","Final Delivery":"b-te","Complete":"b-gr"};
@@ -878,7 +1365,7 @@ const PM={
   proposals:{title:"Proposal Tracker",btn:"+ Add Proposal",act:()=>openM("m-proposal")},
   referrals:{title:"Referral Log",btn:"+ Log Referral",act:()=>openM("m-referral")},
   projects:{title:"Projects",btn:"+ Add Project",act:()=>openM("m-project")},
-  clients:{title:"Clients",btn:"",act:null},
+  clients:{title:"Client Profiles",btn:"+ Add Client",act:()=>openM('m-client')},
   health:{title:"Client Health",btn:"+ Score Client",act:()=>openM("m-health")},
   tasks:{title:"Tasks & Actions",btn:"+ Add Task",act:()=>openM("m-task")},
   meetings:{title:"Meetings",btn:"",act:null},
@@ -887,6 +1374,13 @@ const PM={
   expenses:{title:"Expenses",btn:"+ Add Expense",act:()=>openM("m-expense")},
   report:{title:"Monthly Report",btn:"",act:null},
   sops:{title:"SOPs & Templates",btn:"",act:null},
+  winloss:{title:"Win / Loss Analysis",btn:"+ Log Decision",act:()=>openM("m-winloss")},
+  goals:{title:"Goals & Targets",btn:"✎ Edit Goals",act:()=>openM("m-goals")},
+  scorecard:{title:"Agency Scorecard",btn:"",act:null},
+  quotes:{title:"Quote Builder",btn:"+ New Quote",act:()=>newQuote()},
+  calculator:{title:"Pricing Calculator",btn:"",act:null},
+  capacity:{title:"Capacity Planner",btn:"",act:null},
+  retainers:{title:"Retainer Tracker",btn:"",act:null},
 };
 
 function nav(id,el_){
@@ -1060,53 +1554,23 @@ function hlText(t,q){
   if(!q||!t)return t||"";
   if(q.length===0)return t;
   try{
-    var parts=t.split(new RegExp("("+q.replace(/([^a-zA-Z0-9 ])/g,"\\$1")+")","gi"));
+    var parts=t.split(new RegExp("("+q.replace(/([^a-zA-Z0-9 ])/g,"\$1")+")","gi"));
     return parts.map(function(p){return p.toLowerCase()===q.toLowerCase()?'<span class="hl">'+p+'</span>':p;}).join("");
   }catch(ex){return t;}
 }
 // PROJECTS
 function renderProjects(){
-  const flt=el("pj-f").value;
+  const flt=el("pj-f")?el("pj-f").value:"";
   let data=S.projects; if(flt)data=data.filter(p=>p.status===flt);
-  el("pj-count").textContent=data.length+" project"+(data.length!==1?"s":"");
-  const g=el("proj-grid");
+  if(el("pj-count"))el("pj-count").textContent=data.length+" project"+(data.length!==1?"s":"");
+  const g=el("proj-grid"); if(!g)return;
   if(!data.length){g.innerHTML=`<div class="empty" style="grid-column:1/-1"><div class="ei">◧</div>${flt?"No projects with this status":"No projects yet"}</div>`;return;}
-  g.innerHTML=data.map(p=>{
-    const days=p.dl?Math.ceil((new Date(p.dl)-new Date())/864e5):null;
-    const due=days===null?"No deadline":days<0?`<span style="color:var(--red)">${Math.abs(days)}d overdue</span>`:days===0?'<span style="color:var(--orange)">Due today</span>':`${days}d left`;
-    const pct=Math.round((["Briefing","In Progress","Client Review","Revisions","Final Delivery","Complete"].indexOf(p.status)+1)/6*100);
-    return `<div class="pj">
-      <div class="flex jb aic mb8"><span class="badge ${PC[p.status]||"b-mu"}">${p.status}</span><span class="small muted">${due}</span></div>
-      <div class="bold wh mb4" style="font-size:13px">${p.name}</div>
-      <div class="muted small mb8">${p.client} · ${p.service}</div>
-      <div class="mono mb8" style="font-size:12px;color:var(--ac2)">${rr(p.value)}</div>
-      <div class="pbar mb8"><div class="pfill" style="width:${pct}%"></div></div>
-      ${p.notes?`<div class="muted small mb8" style="line-height:1.5;border-top:1px solid var(--border);padding-top:8px">${p.notes}</div>`:""}
-      <div class="flex g6" style="flex-wrap:wrap">
-        ${projNext(p.status).map(s=>`<button class="btn btn-ghost btn-xs" onclick="projSt(${p.id},'${s}')">→ ${s}</button>`).join("")}
-        <button class="icon-btn" onclick="delProj(${p.id})" title="Delete">×</button>
-      </div>
-    </div>`;
-  }).join("");
+  g.innerHTML=data.map(p=>projectMiniCard(p)).join("");
 }
 function projNext(cur){const all=["Briefing","In Progress","Client Review","Revisions","Final Delivery","Complete"];const i=all.indexOf(cur);return i<all.length-1?[all[i+1]]:[];}
 
 // CLIENTS
-function renderClients(){
-  const won=S.deals.filter(d=>d.stage==="Closed Won");
-  const tb=el("t-clients");
-  if(!won.length){tb.innerHTML='<tr><td colspan="6"><div class="empty"><div class="ei">◎</div>Closed deals appear here as clients</div></td></tr>';return;}
-  tb.innerHTML=won.map(d=>`<tr>
-    <td><div class="bold">${d.co}</div><div class="muted small">${d.contact||""}</div></td>
-    <td><span class="badge ${d.type==="NGO"?"b-gr":d.type==="Corporate"?"b-pu":"b-bl"}">${d.type}</span></td>
-    <td>${d.service}</td>
-    <td class="mono" style="color:var(--ac2)">${rr(d.value)}</td>
-    <td><span class="badge b-gr">Active</span></td>
-    <td class="muted small">${d.date}</td>
-  </tr>`).join("");
-}
-
-// FINANCE
+// renderClients() moved to client profiles section below
 function renderFinance(){
   const flt=el("inv-f").value;
   const all=S.invoices;
@@ -1190,10 +1654,53 @@ function delDeal(id){const d=S.deals.find(x=>x.id===id);askConfirm("Delete Deal?
 // CRUD — PROJECTS
 function saveProj(){
   const name=v("p-nm"); if(!name){toast("Add a project name",true);return;}
-  S.projects.push({id:Date.now(),name,client:v("p-cl"),service:v("p-sv"),status:v("p-st"),value:pf(v("p-vl")),dl:v("p-dl"),notes:v("p-nt"),date:today()});
-  logAct("Project added: "+name); save(); closeM("m-project");
-  ["p-nm","p-cl","p-vl","p-dl","p-nt"].forEach(id=>el(id)&&(el(id).value=""));
-  render(); toast("✓ Project added");
+  const editId=v("p-edit-id");
+  // Parse deliverables from textarea
+  const delivLines=(v("p-nt")||"").split("\n").map(l=>l.trim()).filter(l=>l.length>0);
+  if(editId){
+    const p=S.projects.find(x=>x.id===parseInt(editId));
+    if(p){
+      const oldStatus=p.status;
+      p.name=name; p.client=v("p-cl"); p.service=v("p-sv");
+      p.status=v("p-st"); p.value=pf(v("p-vl")); p.dl=v("p-dl");
+      p.drive=v("p-drive"); p.progress=parseInt(v("p-pct")||0);
+      p.notes=v("p-notes2");
+      // Merge deliverables: keep existing approved status, add new ones
+      const existing=p.deliverables||[];
+      p.deliverables=delivLines.map(text=>{
+        const ex=existing.find(d=>d.text===text);
+        return ex||{text,approved:false};
+      });
+      if(v("p-st")!==oldStatus){
+        if(!p.history)p.history=[];
+        p.history.push({date:today(),note:"Status → "+v("p-st")});
+      }
+      // Link to client profile by name
+      const c=S.clients.find(x=>x.name===p.client);
+      if(c)p.clientId=c.id;
+      logAct("Project updated: "+name);save();closeM("m-project");
+      renderProjects();
+      if(_currentClientId){const cl=S.clients.find(x=>x.id===_currentClientId);if(cl){renderClientProjects(cl);if(_cpActiveTab==="overview")renderClientOverview(cl);}}
+      toast("✓ Project updated");return;
+    }
+  }
+  const clientObj=S.clients.find(x=>x.name===v("p-cl"));
+  const p={
+    id:Date.now(),name,client:v("p-cl"),
+    clientId:clientObj?clientObj.id:null,
+    service:v("p-sv"),status:v("p-st"),value:pf(v("p-vl")),
+    dl:v("p-dl"),drive:v("p-drive"),progress:parseInt(v("p-pct")||0),
+    notes:v("p-notes2"),
+    deliverables:delivLines.map(text=>({text,approved:false})),
+    history:[{date:today(),note:"Project created"}],date:today()
+  };
+  S.projects.push(p);
+  logAct("Project added: "+name);save();closeM("m-project");
+  ["p-nm","p-cl","p-vl","p-dl","p-nt","p-notes2","p-drive","p-edit-id"].forEach(id=>{const e=el(id);if(e)e.value="";});
+  el("p-pct").value=0;el("p-pct-lbl").textContent="0%";
+  renderProjects();
+  if(_currentClientId){const cl=S.clients.find(x=>x.id===_currentClientId);if(cl){renderClientProjects(cl);if(_cpActiveTab==="overview")renderClientOverview(cl);}}
+  toast("✓ Project added");
 }
 function projSt(id,status){const p=S.projects.find(x=>x.id===id);if(p){p.status=status;logAct("Project: "+p.name+" → "+status);save();renderProjects();toast("→ "+status);}}
 function delProj(id){const p=S.projects.find(x=>x.id===id);askConfirm("Delete Project?","Delete "+(p?.name||"this project")+"?",()=>{S.projects=S.projects.filter(x=>x.id!==id);logAct("Project deleted: "+(p?.name||id));save();renderProjects();toast("Deleted");});}
@@ -1684,6 +2191,863 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 });
+
+
+// ═══════════════════════════════════════════════════════════════════
+// CLIENT PROFILES
+// ═══════════════════════════════════════════════════════════════════
+let _currentClientId = null;
+
+function renderClients() {
+  const q = (v('cl-search') || '').toLowerCase();
+  let data = S.clients;
+  if (q) data = data.filter(c => [c.name, c.contact || '', c.email || ''].join(' ').toLowerCase().includes(q));
+  if (el('cl-count')) el('cl-count').textContent = data.length + ' client' + (data.length !== 1 ? 's' : '');
+  const g = el('clients-grid');
+  if (!g) return;
+  if (!data.length) {
+    g.innerHTML = '<div class="empty" style="grid-column:1/-1"><div class="ei">◎</div>No clients yet. Add your first client profile.</div>';
+    return;
+  }
+  g.innerHTML = data.map(c => {
+    const projs = S.projects.filter(p => p.clientId === c.id || p.client === c.name);
+    const invs = S.invoices.filter(i => i.clientId === c.id || i.client === c.name);
+    const revenue = invs.filter(i => i.status === 'Paid').reduce((s, i) => s + i.amount, 0);
+    const initials = c.name.split(' ').map(w => w[0]).join('').substring(0, 2).toUpperCase();
+    return '<div class="cl-card" onclick="openClientProfile(' + c.id + ')">' +
+      '<div class="flex aic g12 mb12">' +
+        '<div class="cl-avatar">' + initials + '</div>' +
+        '<div style="flex:1;min-width:0">' +
+          '<div class="cl-name">' + c.name + '</div>' +
+          '<div class="cl-contact">' + (c.contact || '') + (c.email ? ' · ' + c.email : '') + '</div>' +
+        '</div>' +
+        '<button class="icon-btn" onclick="event.stopPropagation();delClient(' + c.id + ')" title="Delete">×</button>' +
+      '</div>' +
+      '<div class="cl-tags">' +
+        '<span class="badge ' + (c.type === 'NGO' ? 'b-gr' : c.type === 'Corporate' ? 'b-pu' : 'b-bl') + '">' + (c.type || 'SME') + '</span>' +
+        '<span class="badge b-ac">' + (c.service || '') + '</span>' +
+        (c.retainer ? '<span class="badge b-gr">Retainer</span>' : '') +
+      '</div>' +
+      '<div class="flex g8 mt12">' +
+        '<div class="cl-stat" style="flex:1"><div class="cl-stat-n">' + projs.length + '</div><div class="cl-stat-l">Projects</div></div>' +
+        '<div class="cl-stat" style="flex:1"><div class="cl-stat-n">' + rr(revenue) + '</div><div class="cl-stat-l">Revenue</div></div>' +
+        '<div class="cl-stat" style="flex:1"><div class="cl-stat-n">' + projs.filter(p => p.status !== 'Complete').length + '</div><div class="cl-stat-l">Active</div></div>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+  // Populate datalist for project modal
+  const dl = el('client-datalist');
+  if (dl) dl.innerHTML = S.clients.map(c => '<option value="' + c.name + '">').join('');
+}
+
+function saveClient() {
+  const name = v('cl-nm'); if (!name) { toast('Enter client name', true); return; }
+  const editId = v('cl-edit-id');
+  if (editId) {
+    const c = S.clients.find(x => x.id === parseInt(editId));
+    if (c) {
+      c.name = name; c.contact = v('cl-contact'); c.email = v('cl-email');
+      c.phone = v('cl-phone'); c.type = v('cl-type'); c.service = v('cl-svc');
+      c.start = v('cl-start'); c.retainer = pf(v('cl-retainer'));
+      c.addr = v('cl-addr'); c.notes = v('cl-notes');
+      logAct('Client updated: ' + name);
+      save(); closeM('m-client'); renderClients();
+      if (_currentClientId === c.id) openClientProfile(c.id);
+      toast('✓ Client updated'); return;
+    }
+  }
+  const c = {
+    id: Date.now(), name, contact: v('cl-contact'), email: v('cl-email'),
+    phone: v('cl-phone'), type: v('cl-type'), service: v('cl-svc'),
+    start: v('cl-start'), retainer: pf(v('cl-retainer')),
+    addr: v('cl-addr'), notes: v('cl-notes'), comms: [], date: today()
+  };
+  S.clients.push(c);
+  logAct('Client added: ' + name); save(); closeM('m-client');
+  ['cl-nm','cl-contact','cl-email','cl-phone','cl-start','cl-retainer','cl-addr','cl-notes','cl-edit-id'].forEach(id => { const e = el(id); if (e) e.value = ''; });
+  renderClients(); toast('✓ Client profile created');
+}
+
+function delClient(id) {
+  const c = S.clients.find(x => x.id === id);
+  askConfirm('Delete Client?', 'Delete "' + (c ? c.name : 'this client') + '"? Their projects and history remain.', () => {
+    S.clients = S.clients.filter(x => x.id !== id);
+    save(); renderClients(); toast('Deleted');
+  });
+}
+
+function openEditClient() {
+  const c = S.clients.find(x => x.id === _currentClientId); if (!c) return;
+  el('m-cl-title').textContent = 'Edit';
+  el('cl-nm').value = c.name || '';
+  el('cl-contact').value = c.contact || '';
+  el('cl-email').value = c.email || '';
+  el('cl-phone').value = c.phone || '';
+  el('cl-type').value = c.type || 'SME';
+  el('cl-svc').value = c.service || 'Branding';
+  el('cl-start').value = c.start || '';
+  el('cl-retainer').value = c.retainer || '';
+  el('cl-addr').value = c.addr || '';
+  el('cl-notes').value = c.notes || '';
+  el('cl-edit-id').value = c.id;
+  openM('m-client');
+}
+
+function openClientProfile(id) {
+  _currentClientId = id;
+  const c = S.clients.find(x => x.id === id); if (!c) return;
+  el('clients-list-view').style.display = 'none';
+  el('clients-profile-view').style.display = 'block';
+  el('cp-name').textContent = c.name;
+  el('cp-sub').textContent = (c.type || '') + (c.service ? ' · ' + c.service : '') + (c.phone ? ' · ' + c.phone : '');
+  cpTab('overview', document.querySelector('#cp-tabs .tab'));
+  renderClientOverview(c);
+}
+
+function closeClientProfile() {
+  _currentClientId = null;
+  el('clients-list-view').style.display = '';
+  el('clients-profile-view').style.display = 'none';
+}
+
+let _cpActiveTab = 'overview';
+function cpTab(tab, el_) {
+  _cpActiveTab = tab;
+  document.querySelectorAll('#cp-tabs .tab').forEach(t => t.classList.remove('on'));
+  if (el_) el_.classList.add('on');
+  ['cp-overview','cp-projects','cp-comms','cp-invoices'].forEach(id => {
+    const e = el(id); if (e) e.style.display = 'none';
+  });
+  const c = S.clients.find(x => x.id === _currentClientId); if (!c) return;
+  if (tab === 'overview') { el('cp-overview').style.display = ''; renderClientOverview(c); }
+  if (tab === 'projects') { el('cp-projects').style.display = ''; renderClientProjects(c); }
+  if (tab === 'comms') { el('cp-comms').style.display = ''; renderClientComms(c); }
+  if (tab === 'invoices') { el('cp-invoices').style.display = ''; renderClientInvoices(c); }
+}
+
+function renderClientOverview(c) {
+  const projs = S.projects.filter(p => p.clientId === c.id || p.client === c.name);
+  const invs = S.invoices.filter(i => i.clientId === c.id || i.client === c.name);
+  const paid = invs.filter(i => i.status === 'Paid').reduce((s, i) => s + i.amount, 0);
+  const out = invs.filter(i => ['Sent','Overdue'].includes(i.status)).reduce((s, i) => s + i.amount, 0);
+  el('cp-info-body').innerHTML =
+    (c.contact ? '<div class="fr-row"><span class="muted">Contact</span><span>' + c.contact + '</span></div>' : '') +
+    (c.email ? '<div class="fr-row"><span class="muted">Email</span><span>' + c.email + '</span></div>' : '') +
+    (c.phone ? '<div class="fr-row"><span class="muted">Phone</span><span>' + c.phone + '</span></div>' : '') +
+    (c.addr ? '<div class="fr-row"><span class="muted">Location</span><span>' + c.addr + '</span></div>' : '') +
+    (c.start ? '<div class="fr-row"><span class="muted">Client since</span><span>' + c.start + '</span></div>' : '') +
+    (c.retainer ? '<div class="fr-row"><span class="muted">Monthly retainer</span><span style="color:var(--green)">' + rr(c.retainer) + '</span></div>' : '') +
+    (c.notes ? '<div class="div"></div><div class="muted small" style="line-height:1.7">' + c.notes + '</div>' : '');
+  el('cp-stats-body').innerHTML =
+    '<div class="fr-row"><span class="muted">Total projects</span><span class="bold">' + projs.length + '</span></div>' +
+    '<div class="fr-row"><span class="muted">Active</span><span class="bold" style="color:var(--ac2)">' + projs.filter(p => p.status !== 'Complete').length + '</span></div>' +
+    '<div class="fr-row"><span class="muted">Revenue paid</span><span class="bold" style="color:var(--green)">' + rr(paid) + '</span></div>' +
+    '<div class="fr-row"><span class="muted">Outstanding</span><span class="bold" style="color:var(--orange)">' + rr(out) + '</span></div>' +
+    (c.comms && c.comms.length ? '<div class="fr-row"><span class="muted">Comms logged</span><span class="bold">' + c.comms.length + '</span></div>' : '');
+  const active = projs.filter(p => p.status !== 'Complete');
+  el('cp-active-projects').innerHTML = active.length ? active.map(p => projectMiniCard(p)).join('') :
+    '<div class="muted small">No active projects</div>';
+}
+
+function renderClientProjects(c) {
+  const projs = S.projects.filter(p => p.clientId === c.id || p.client === c.name);
+  el('cp-proj-count').textContent = projs.length + ' project' + (projs.length !== 1 ? 's' : '');
+  el('cp-proj-list').innerHTML = projs.length ? projs.map(p => projectMiniCard(p)).join('') :
+    '<div class="empty"><div class="ei">◧</div>No projects yet for this client</div>';
+}
+
+function projectMiniCard(p) {
+  const days = p.dl ? Math.ceil((new Date(p.dl) - new Date()) / 864e5) : null;
+  const due = days === null ? 'No deadline' : days < 0 ? '<span style="color:var(--red)">' + Math.abs(days) + 'd overdue</span>' :
+    days === 0 ? '<span style="color:var(--orange)">Due today</span>' : days + 'd left';
+  const pct = p.progress !== undefined ? p.progress : Math.round((['Briefing','In Progress','Client Review','Revisions','Final Delivery','Complete'].indexOf(p.status) + 1) / 6 * 100);
+  const delivCount = p.deliverables ? p.deliverables.length : 0;
+  const approvedCount = p.deliverables ? p.deliverables.filter(d => d.approved).length : 0;
+  return '<div class="pj mb10" onclick="openProjDetail(' + p.id + ')" style="cursor:pointer">' +
+    '<div class="flex jb aic mb8">' +
+      '<span class="badge ' + (PC[p.status] || 'b-mu') + '">' + p.status + '</span>' +
+      '<div class="flex aic g8"><span class="small muted">' + due + '</span>' +
+        (p.drive ? '<a href="' + p.drive + '" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="drive-btn" style="font-size:10px;padding:3px 8px">📁 Drive</a>' : '') +
+      '</div>' +
+    '</div>' +
+    '<div class="bold wh mb4" style="font-size:13px">' + p.name + '</div>' +
+    '<div class="muted small mb8">' + p.service + ' · ' + rr(p.value) + '</div>' +
+    '<div class="flex aic g8 mb6"><div style="flex:1;height:5px;background:var(--bg5);border-radius:3px;overflow:hidden"><div style="width:' + pct + '%;height:100%;background:var(--ac);border-radius:3px"></div></div><span class="mono" style="font-size:10px;color:var(--ac2)">' + pct + '%</span></div>' +
+    (delivCount ? '<div class="muted small">✓ ' + approvedCount + '/' + delivCount + ' deliverables approved</div>' : '') +
+  '</div>';
+}
+
+function renderClientComms(c) {
+  const comms = c.comms || [];
+  const list = el('cp-comms-list');
+  if (!comms.length) { list.innerHTML = '<div class="empty"><div class="ei">💬</div>No comms logged yet. Log every call and email.</div>'; return; }
+  list.innerHTML = comms.slice().reverse().map((cm, ri) => {
+    const realIdx = comms.length - 1 - ri;
+    return '<div class="comm-item">' +
+      '<div class="flex jb aic mb4">' +
+        '<span class="bold" style="font-size:12.5px">' + (cm.type || 'Note') + '</span>' +
+        '<div class="flex aic g6"><span class="muted small">' + (cm.date || '') + '</span><button class="icon-btn" onclick="delComm(' + c.id + ',' + realIdx + ')">×</button></div>' +
+      '</div>' +
+      '<div style="font-size:12.5px;line-height:1.6;color:var(--off)">' + (cm.note || '') + '</div>' +
+      (cm.action ? '<div class="comm-action-chip">→ ' + cm.action + '</div>' : '') +
+    '</div>';
+  }).join('');
+}
+
+function renderClientInvoices(c) {
+  const invs = S.invoices.filter(i => i.clientId === c.id || i.client === c.name);
+  const paid = invs.filter(i => i.status === 'Paid').reduce((s, i) => s + i.amount, 0);
+  const out = invs.filter(i => ['Sent','Overdue'].includes(i.status)).reduce((s, i) => s + i.amount, 0);
+  if (el('cp-inv-summary')) el('cp-inv-summary').innerHTML = 'Paid: <strong style="color:var(--green)">' + rr(paid) + '</strong> &nbsp;|&nbsp; Outstanding: <strong style="color:var(--orange)">' + rr(out) + '</strong>';
+  const tb = el('cp-inv-table'); if (!tb) return;
+  if (!invs.length) { tb.innerHTML = '<tr><td colspan="5"><div class="empty">No invoices for this client</div></td></tr>'; return; }
+  tb.innerHTML = invs.map(i =>
+    '<tr><td class="bold">' + (i.desc || i.type) + '</td><td><span class="badge b-mu">' + i.type + '</span></td>' +
+    '<td class="mono" style="color:var(--ac2)">' + rr(i.amount) + '</td>' +
+    '<td><span class="badge ' + (i.status === 'Paid' ? 'b-gr' : i.status === 'Overdue' ? 'b-re' : 'b-or') + '">' + i.status + '</span></td>' +
+    '<td class="muted small">' + (i.date || '—') + '</td></tr>'
+  ).join('');
+}
+
+function openComm() {
+  if (el('comm-client-id')) el('comm-client-id').value = _currentClientId;
+  if (el('comm-dt')) el('comm-dt').value = new Date().toISOString().split('T')[0];
+  openM('m-comm');
+}
+
+function saveComm() {
+  const note = v('comm-note'); if (!note) { toast('Write a summary', true); return; }
+  const clientId = parseInt(v('comm-client-id'));
+  const c = S.clients.find(x => x.id === clientId); if (!c) return;
+  if (!c.comms) c.comms = [];
+  c.comms.push({ type: v('comm-type'), date: v('comm-dt') || today(), note, action: v('comm-action') });
+  logAct('Comms logged: ' + c.name);
+  save(); closeM('m-comm');
+  ['comm-note','comm-action'].forEach(id => { const e = el(id); if (e) e.value = ''; });
+  renderClientComms(c); toast('✓ Logged');
+}
+
+function delComm(clientId, idx) {
+  const c = S.clients.find(x => x.id === clientId); if (!c || !c.comms) return;
+  c.comms.splice(idx, 1); save(); renderClientComms(c); toast('Deleted');
+}
+
+function openInvForClient() {
+  const c = S.clients.find(x => x.id === _currentClientId); if (!c) return;
+  if (el('i-cl')) el('i-cl').value = c.name;
+  openM('m-invoice');
+}
+
+function openNewProjectForClient() {
+  const c = S.clients.find(x => x.id === _currentClientId); if (!c) return;
+  el('m-proj-title').textContent = 'New';
+  el('p-edit-id').value = '';
+  el('p-cl').value = c.name;
+  el('p-pct').value = 0; el('p-pct-lbl').textContent = '0%';
+  ['p-nm','p-vl','p-dl','p-nt','p-notes2','p-drive'].forEach(id => { const e = el(id); if (e) e.value = ''; });
+  populateTemplateSelect();
+  openM('m-project');
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// PROJECT ENHANCEMENTS
+// ═══════════════════════════════════════════════════════════════════
+function openProjDetail(id) {
+  const p = S.projects.find(x => x.id === id); if (!p) return;
+  el('pd-proj-id').value = id;
+  el('pd-title').textContent = p.name;
+  el('pd-sub').textContent = p.client + ' · ' + p.service + (p.value ? ' · ' + rr(p.value) : '');
+  el('pd-status-badge').innerHTML = '<span class="badge ' + (PC[p.status] || 'b-mu') + ' mb4">' + p.status + '</span>';
+  const pct = p.progress !== undefined ? p.progress : 0;
+  el('pd-pct-slider').value = pct; el('pd-pct-label').textContent = pct + '%';
+  // Drive link
+  if (p.drive) {
+    el('pd-drive-wrap').style.display = '';
+    el('pd-drive-link').href = p.drive;
+  } else { el('pd-drive-wrap').style.display = 'none'; }
+  // Deliverables
+  renderDeliverables(p);
+  // Notes
+  el('pd-notes-display').innerHTML = (p.notes || p.deliverables_raw || '<span class="muted">No notes</span>').replace(/\n/g,'<br>');
+  el('pd-notes-edit').value = p.notes || '';
+  el('pd-notes-edit').style.display = 'none';
+  el('pd-notes-display').style.display = '';
+  el('pd-note-edit-btn').textContent = '✎ Edit';
+  // History
+  const hist = p.history || [];
+  el('pd-history').innerHTML = hist.length ? hist.slice().reverse().map(h =>
+    '<div class="fr-row"><span class="muted small">' + h.date + '</span><span class="small">' + h.note + '</span></div>'
+  ).join('') : '<div class="muted small">No history yet</div>';
+  openM('m-proj-detail');
+}
+
+function renderDeliverables(p) {
+  const delivs = p.deliverables || [];
+  const cont = el('pd-deliverables');
+  if (!cont) return;
+  if (!delivs.length) { cont.innerHTML = '<div class="muted small">No deliverables listed. Add them below.</div>'; return; }
+  cont.innerHTML = delivs.map((d, i) =>
+    '<div class="deliverable-row ' + (d.approved ? 'approved' : '') + '">' +
+      '<div class="deliv-cb ' + (d.approved ? 'on' : '') + '" onclick="toggleDeliverable(' + p.id + ',' + i + ')">' + (d.approved ? '✓' : '') + '</div>' +
+      '<div class="deliv-text ' + (d.approved ? 'approved-text' : '') + '">' + d.text + '</div>' +
+      '<button class="deliv-del" onclick="removeDeliverable(' + p.id + ',' + i + ')">×</button>' +
+    '</div>'
+  ).join('');
+}
+
+function toggleDeliverable(projId, idx) {
+  const p = S.projects.find(x => x.id === projId); if (!p || !p.deliverables) return;
+  p.deliverables[idx].approved = !p.deliverables[idx].approved;
+  if (p.deliverables[idx].approved) {
+    if (!p.history) p.history = [];
+    p.history.push({ date: today(), note: '✓ Approved: ' + p.deliverables[idx].text });
+  }
+  save(); renderDeliverables(p);
+  if (_currentClientId) {
+    const c = S.clients.find(x => x.id === _currentClientId);
+    if (c) { renderClientProjects(c); if (_cpActiveTab === 'overview') renderClientOverview(c); }
+  }
+  renderProjects();
+}
+
+function removeDeliverable(projId, idx) {
+  const p = S.projects.find(x => x.id === projId); if (!p || !p.deliverables) return;
+  p.deliverables.splice(idx, 1); save(); renderDeliverables(p);
+}
+
+function addDeliverable() {
+  const projId = parseInt(el('pd-proj-id').value);
+  const p = S.projects.find(x => x.id === projId); if (!p) return;
+  const text = prompt('New deliverable:'); if (!text || !text.trim()) return;
+  if (!p.deliverables) p.deliverables = [];
+  p.deliverables.push({ text: text.trim(), approved: false });
+  save(); renderDeliverables(p); toast('Deliverable added');
+}
+
+function updateProjPct(val) {
+  el('pd-pct-label').textContent = val + '%';
+  const projId = parseInt(el('pd-proj-id').value);
+  const p = S.projects.find(x => x.id === projId); if (!p) return;
+  p.progress = parseInt(val);
+  save();
+  if (_currentClientId) {
+    const c = S.clients.find(x => x.id === _currentClientId);
+    if (c) { renderClientProjects(c); if (_cpActiveTab === 'overview') renderClientOverview(c); }
+  }
+  renderProjects();
+}
+
+function toggleNoteEdit() {
+  const disp = el('pd-notes-display'), edit = el('pd-notes-edit'), btn = el('pd-note-edit-btn');
+  if (edit.style.display === 'none') {
+    edit.style.display = ''; disp.style.display = 'none'; btn.textContent = '✓ Save'; edit.focus();
+  } else {
+    const projId = parseInt(el('pd-proj-id').value);
+    const p = S.projects.find(x => x.id === projId);
+    if (p) { p.notes = edit.value; save(); disp.innerHTML = (p.notes || '<span class="muted">No notes</span>').replace(/\n/g,'<br>'); renderProjects(); }
+    edit.style.display = 'none'; disp.style.display = ''; btn.textContent = '✎ Edit';
+    toast('Notes saved');
+  }
+}
+
+let _noteTimer = null;
+function autoSaveNotes() {
+  clearTimeout(_noteTimer);
+  _noteTimer = setTimeout(() => {
+    const projId = parseInt(el('pd-proj-id').value);
+    const p = S.projects.find(x => x.id === projId);
+    if (p) { p.notes = el('pd-notes-edit').value; save(); }
+  }, 800);
+}
+
+function editProjFromDetail() {
+  const projId = parseInt(el('pd-proj-id').value);
+  closeM('m-proj-detail');
+  openProjEdit(projId);
+}
+
+function openProjEdit(id) {
+  const p = S.projects.find(x => x.id === id); if (!p) return;
+  el('m-proj-title').textContent = 'Edit';
+  el('p-edit-id').value = id;
+  el('p-nm').value = p.name || '';
+  el('p-cl').value = p.client || '';
+  el('p-sv').value = p.service || 'Branding';
+  el('p-st').value = p.status || 'Briefing';
+  el('p-vl').value = p.value || '';
+  el('p-dl').value = p.dl || '';
+  el('p-drive').value = p.drive || '';
+  el('p-pct').value = p.progress || 0;
+  el('p-pct-lbl').textContent = (p.progress || 0) + '%';
+  el('p-nt').value = p.deliverables ? p.deliverables.map(d => d.text).join('\n') : '';
+  el('p-notes2').value = p.notes || '';
+  populateTemplateSelect();
+  openM('m-project');
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// TEMPLATES
+// ═══════════════════════════════════════════════════════════════════
+function populateTemplateSelect() {
+  const sel = el('p-tpl'); if (!sel) return;
+  const templates = JSON.parse(localStorage.getItem('nt_templates') || '[]');
+  sel.innerHTML = '<option value="">Use template...</option>' +
+    templates.map((t, i) => '<option value="' + i + '">' + t.name + ' (' + t.service + ')</option>').join('');
+}
+
+function applyTemplate() {
+  const idx = parseInt(v('p-tpl')); if (isNaN(idx)) return;
+  const templates = JSON.parse(localStorage.getItem('nt_templates') || '[]');
+  const t = templates[idx]; if (!t) return;
+  el('p-nm').value = t.name;
+  el('p-sv').value = t.service || 'Branding';
+  el('p-st').value = 'Briefing';
+  el('p-vl').value = t.value || '';
+  el('p-nt').value = t.deliverables || '';
+  el('p-notes2').value = t.notes || '';
+  el('p-pct').value = 0; el('p-pct-lbl').textContent = '0%';
+  toast('Template applied');
+}
+
+function saveAsTemplate() {
+  const name = v('p-nm'); if (!name) { toast('Add project name first', true); return; }
+  const templates = JSON.parse(localStorage.getItem('nt_templates') || '[]');
+  templates.push({
+    name, service: v('p-sv'), value: v('p-vl'),
+    deliverables: v('p-nt'), notes: v('p-notes2')
+  });
+  localStorage.setItem('nt_templates', JSON.stringify(templates));
+  toast('✓ Template saved as "' + name + '"');
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// UPDATED saveProj / renderProjects
+// ═══════════════════════════════════════════════════════════════════
+
+// ═══════════════════════════════════════════════════════════════════
+// EXPORT / IMPORT
+// ═══════════════════════════════════════════════════════════════════
+function exportData(){
+  const data={
+    _version:"nt_os_v6",
+    _exported:new Date().toISOString(),
+    _app:"NTelechy OS",
+    ...S
+  };
+  const json=JSON.stringify(data,null,2);
+  const blob=new Blob([json],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  const dateStr=new Date().toISOString().split("T")[0];
+  a.href=url;
+  a.download="NTelechy_OS_Backup_"+dateStr+".json";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  toast("\u2713 Backup downloaded — keep it safe!");
+}
+
+function importData(event){
+  const file=event.target.files[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=function(e){
+    try{
+      const data=JSON.parse(e.target.result);
+      // Validate it looks like our data
+      if(!data._version||!data._version.startsWith("nt_os")){
+        toast("This doesn\'t look like an NTelechy OS backup file.",true);
+        return;
+      }
+      askConfirm(
+        "Import Backup?",
+        "This will replace ALL current data with the backup from "+
+        (data._exported?data._exported.split("T")[0]:"unknown date")+
+        ". This cannot be undone.",
+        function(){
+          // Strip meta fields, restore data
+          const keys=["deals","projects","invoices","expenses","monMeetings",
+            "friMeetings","tasks","proposals","referrals","health","posts",
+            "clients","activity"];
+          keys.forEach(function(k){
+            if(data[k]!==undefined)S[k]=data[k];
+          });
+          save();
+          render();
+          toast("\u2713 Data restored from backup!");
+        }
+      );
+    }catch(err){
+      toast("Could not read file — make sure it\'s a valid JSON backup.",true);
+    }
+    // Reset file input so same file can be re-selected
+    event.target.value="";
+  };
+  reader.readAsText(file);
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// WIN / LOSS ANALYSIS
+// ═══════════════════════════════════════════════════════════════════
+function renderWinLoss() {
+  if (!S.winloss) S.winloss = [];
+  const data = S.winloss;
+  const won = data.filter(d => d.outcome === 'Won');
+  const lost = data.filter(d => d.outcome === 'Lost');
+  if (el('wl-tot')) set('wl-tot', data.length);
+  if (el('wl-rate')) set('wl-rate', data.length ? Math.round(won.length / data.length * 100) + '%' : '0%');
+  if (el('wl-avg-w')) set('wl-avg-w', won.length ? rr(won.reduce((s, d) => s + d.value, 0) / won.length) : 'R0');
+  if (el('wl-avg-l')) set('wl-avg-l', lost.length ? rr(lost.reduce((s, d) => s + d.value, 0) / lost.length) : 'R0');
+  // Reason analysis
+  const winReasons = {}, lossReasons = {};
+  won.forEach(d => { winReasons[d.reason] = (winReasons[d.reason] || 0) + 1; });
+  lost.forEach(d => { lossReasons[d.reason] = (lossReasons[d.reason] || 0) + 1; });
+  const topWin = Object.entries(winReasons).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const topLoss = Object.entries(lossReasons).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const maxW = topWin.length ? topWin[0][1] : 1;
+  const maxL = topLoss.length ? topLoss[0][1] : 1;
+  if (el('wl-win-reasons')) el('wl-win-reasons').innerHTML = topWin.length ? topWin.map(([r, c]) =>
+    '<div class="reason-bar mb6"><span style="flex:1;font-size:12px;min-width:0">' + r + '</span><div style="width:100px"><div class="reason-bar-fill" style="width:' + Math.round(c / maxW * 100) + '%;background:var(--green);height:6px;border-radius:3px"></div></div><span class="mono small" style="color:var(--green);width:20px;text-align:right">' + c + '</span></div>'
+  ).join('') : '<div class="muted small">No wins logged yet</div>';
+  if (el('wl-loss-reasons')) el('wl-loss-reasons').innerHTML = topLoss.length ? topLoss.map(([r, c]) =>
+    '<div class="reason-bar mb6"><span style="flex:1;font-size:12px;min-width:0">' + r + '</span><div style="width:100px"><div class="reason-bar-fill" style="width:' + Math.round(c / maxL * 100) + '%;background:var(--red);height:6px;border-radius:3px"></div></div><span class="mono small" style="color:var(--red);width:20px;text-align:right">' + c + '</span></div>'
+  ).join('') : '<div class="muted small">No losses logged yet</div>';
+  // Table
+  const tb = el('t-winloss'); if (!tb) return;
+  if (!data.length) { tb.innerHTML = '<tr><td colspan="7"><div class="empty">No decisions logged yet. Every win and loss is a lesson.</div></td></tr>'; return; }
+  tb.innerHTML = data.slice().reverse().map(d =>
+    '<tr><td class="bold">' + d.client + '</td><td>' + d.service + '</td>' +
+    '<td class="mono" style="color:var(--ac2)">' + rr(d.value) + '</td>' +
+    '<td><span class="badge ' + (d.outcome === 'Won' ? 'b-gr' : d.outcome === 'Lost' ? 'b-re' : 'b-or') + '">' + d.outcome + '</span></td>' +
+    '<td class="muted small">' + d.reason + '</td>' +
+    '<td class="muted small">' + (d.date || '') + '</td>' +
+    '<td><button class="icon-btn" onclick="delWinLoss(' + d.id + ')">×</button></td></tr>'
+  ).join('');
+}
+function saveWinLoss() {
+  const client = v('wl-client'); if (!client) { toast('Enter client name', true); return; }
+  if (!S.winloss) S.winloss = [];
+  S.winloss.push({ id: Date.now(), client, service: v('wl-svc'), value: pf(v('wl-value')), outcome: v('wl-outcome'), reason: v('wl-reason'), notes: v('wl-notes'), date: v('wl-date') || today() });
+  logAct('Win/Loss: ' + v('wl-outcome') + ' — ' + client);
+  save(); closeM('m-winloss');
+  ['wl-client','wl-value','wl-notes','wl-date'].forEach(id => { const e = el(id); if (e) e.value = ''; });
+  renderWinLoss(); toast('✓ Logged');
+}
+function delWinLoss(id) {
+  askConfirm('Delete?', 'Remove this win/loss entry?', () => { S.winloss = S.winloss.filter(x => x.id !== id); save(); renderWinLoss(); toast('Deleted'); });
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// GOALS & TARGETS
+// ═══════════════════════════════════════════════════════════════════
+function loadGoals() { return JSON.parse(localStorage.getItem('nt_goals') || '{"rev":60000,"mrr":18000,"emails":100,"calls":10,"proposals":5,"deals":2,"capacity":6,"retainers":3}'); }
+function saveGoals() {
+  const g = { rev: pf(v('g-rev')), mrr: pf(v('g-mrr')), emails: pf(v('g-emails')), calls: pf(v('g-calls')), proposals: pf(v('g-proposals')), deals: pf(v('g-deals')), capacity: pf(v('g-capacity')), retainers: pf(v('g-retainers')) };
+  localStorage.setItem('nt_goals', JSON.stringify(g));
+  closeM('m-goals'); renderGoals(); toast('✓ Goals saved');
+}
+function openGoalsModal() {
+  const g = loadGoals();
+  ['rev','mrr','emails','calls','proposals','deals','capacity','retainers'].forEach(k => { const e = el('g-' + k); if (e) e.value = g[k] || ''; });
+  openM('m-goals');
+}
+function renderGoals() {
+  const g = loadGoals();
+  const now = new Date(), m = now.getMonth(), y = now.getFullYear();
+  const inM = ds => { if (!ds) return false; const d = new Date(ds); return d.getMonth() === m && d.getFullYear() === y; };
+  // Actual values this month
+  const rev = S.invoices.filter(i => i.status === 'Paid' && inM(i.date)).reduce((s, i) => s + i.amount, 0);
+  const mrr = S.clients.filter(c => c.retainer > 0).reduce((s, c) => s + c.retainer, 0);
+  const emails = S.monMeetings.filter(mt => inM(mt.date)).reduce((s, mt) => s + parseInt(mt.em || 0), 0);
+  const calls = S.monMeetings.filter(mt => inM(mt.date)).reduce((s, mt) => s + parseInt(mt.ca || 0), 0);
+  const proposals = S.proposals.filter(p => inM(p.dateSent)).length;
+  const deals = S.deals.filter(d => d.stage === 'Closed Won' && inM(d.date)).length;
+  const retainers = S.clients.filter(c => c.retainer > 0).length;
+  const rows = [
+    { label: 'Revenue', actual: rr(rev), target: rr(g.rev), pct: g.rev ? Math.min(100, Math.round(rev / g.rev * 100)) : 0, color: 'var(--green)' },
+    { label: 'MRR', actual: rr(mrr), target: rr(g.mrr), pct: g.mrr ? Math.min(100, Math.round(mrr / g.mrr * 100)) : 0, color: 'var(--ac2)' },
+    { label: 'Cold Emails', actual: emails, target: g.emails, pct: g.emails ? Math.min(100, Math.round(emails / g.emails * 100)) : 0, color: 'var(--blue)' },
+    { label: 'Discovery Calls', actual: calls, target: g.calls, pct: g.calls ? Math.min(100, Math.round(calls / g.calls * 100)) : 0, color: 'var(--purple)' },
+    { label: 'Proposals Sent', actual: proposals, target: g.proposals, pct: g.proposals ? Math.min(100, Math.round(proposals / g.proposals * 100)) : 0, color: 'var(--orange)' },
+    { label: 'Deals Closed', actual: deals, target: g.deals, pct: g.deals ? Math.min(100, Math.round(deals / g.deals * 100)) : 0, color: 'var(--green)' },
+    { label: 'Retainer Clients', actual: retainers, target: g.retainers, pct: g.retainers ? Math.min(100, Math.round(retainers / g.retainers * 100)) : 0, color: 'var(--ac2)' },
+  ];
+  const body = el('goals-body'); if (!body) return;
+  body.innerHTML = '<div class="card"><div class="card-lbl">// ' + new Date().toLocaleDateString('en-ZA', { month: 'long', year: 'numeric' }) + ' Progress</div>' +
+    rows.map(r => '<div class="goal-row">' +
+      '<div><div style="font-size:13px;font-weight:600;color:var(--white)">' + r.label + '</div>' +
+      '<div class="goal-bar mt6"><div class="goal-fill" style="width:' + r.pct + '%;background:' + r.color + '"></div></div></div>' +
+      '<div class="mono" style="font-size:13px;text-align:right;color:var(--off)">' + r.actual + ' <span class="muted" style="font-size:10px">/ ' + r.target + '</span></div>' +
+      '<div class="mono bold" style="font-size:13px;text-align:right;color:' + (r.pct >= 100 ? 'var(--green)' : r.pct >= 70 ? 'var(--orange)' : 'var(--red)') + '">' + r.pct + '%</div>' +
+    '</div>').join('') +
+    '<div class="flex jb aic mt14"><div class="muted small">Set your targets in Edit Goals</div><button class="btn btn-ghost btn-sm" onclick="openGoalsModal()">✎ Edit Goals</button></div>' +
+  '</div>';
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// AGENCY SCORECARD
+// ═══════════════════════════════════════════════════════════════════
+function renderScorecard() {
+  const days = parseInt(v('sc-period') || '30');
+  const cutoff = new Date(); cutoff.setDate(cutoff.getDate() - days);
+  const inPeriod = ds => { if (!ds) return false; return new Date(ds) >= cutoff; };
+  const won = S.deals.filter(d => d.stage === 'Closed Won' && inPeriod(d.date));
+  const lost = S.deals.filter(d => d.stage === 'Closed Lost' && inPeriod(d.date));
+  const propSent = S.proposals.filter(p => inPeriod(p.dateSent));
+  const propWon = propSent.filter(p => p.status === 'Won');
+  const rev = S.invoices.filter(i => i.status === 'Paid' && inPeriod(i.date)).reduce((s, i) => s + i.amount, 0);
+  const emails = S.monMeetings.filter(m => inPeriod(m.date)).reduce((s, m) => s + parseInt(m.em || 0), 0);
+  const calls = S.monMeetings.filter(m => inPeriod(m.date)).reduce((s, m) => s + parseInt(m.ca || 0), 0);
+  const activeProjs = S.projects.filter(p => p.status !== 'Complete').length;
+  const mrr = S.clients.filter(c => c.retainer > 0).reduce((s, c) => s + c.retainer, 0);
+  const avgFriSales = S.friMeetings.filter(m => inPeriod(m.date) && m.sscore).length ? Math.round(S.friMeetings.filter(m => inPeriod(m.date) && m.sscore).reduce((s, m) => s + parseInt(m.sscore || 0), 0) / S.friMeetings.filter(m => inPeriod(m.date) && m.sscore).length * 10) / 10 : null;
+  const avgFriDel = S.friMeetings.filter(m => inPeriod(m.date) && m.dscore).length ? Math.round(S.friMeetings.filter(m => inPeriod(m.date) && m.dscore).reduce((s, m) => s + parseInt(m.dscore || 0), 0) / S.friMeetings.filter(m => inPeriod(m.date) && m.dscore).length * 10) / 10 : null;
+  const g = loadGoals();
+  const periodMult = days / 30;
+  const kpis = [
+    { label: 'Revenue', val: rr(rev), sub: 'Target: ' + rr(g.rev * periodMult), on: rev >= g.rev * periodMult * 0.8 },
+    { label: 'MRR', val: rr(mrr), sub: 'Target: ' + rr(g.mrr), on: mrr >= g.mrr * 0.8 },
+    { label: 'Cold Emails', val: emails, sub: 'Target: ' + Math.round(g.emails * periodMult), on: emails >= g.emails * periodMult * 0.8 },
+    { label: 'Discovery Calls', val: calls, sub: 'Target: ' + Math.round(g.calls * periodMult), on: calls >= g.calls * periodMult * 0.8 },
+    { label: 'Proposals Sent', val: propSent.length, sub: 'Won: ' + propWon.length + ' (' + (propSent.length ? Math.round(propWon.length / propSent.length * 100) : 0) + '%)', on: propSent.length >= g.proposals * periodMult * 0.8 },
+    { label: 'Deals Won', val: won.length, sub: 'Lost: ' + lost.length + (won.length + lost.length ? ' (' + Math.round(won.length / (won.length + lost.length) * 100) + '% win rate)' : ''), on: won.length >= g.deals * periodMult * 0.8 },
+    { label: 'Active Projects', val: activeProjs, sub: 'Capacity: ' + g.capacity, on: activeProjs <= g.capacity },
+    { label: 'Retainer Clients', val: S.clients.filter(c => c.retainer > 0).length, sub: 'Target: ' + g.retainers, on: S.clients.filter(c => c.retainer > 0).length >= g.retainers },
+    { label: 'Sales Score', val: avgFriSales !== null ? avgFriSales + '/10' : '—', sub: 'From Friday debriefs', on: avgFriSales !== null && avgFriSales >= 7 },
+    { label: 'Delivery Score', val: avgFriDel !== null ? avgFriDel + '/10' : '—', sub: 'From Friday debriefs', on: avgFriDel !== null && avgFriDel >= 7 },
+  ];
+  const body = el('scorecard-body'); if (!body) return;
+  const onTarget = kpis.filter(k => k.on).length;
+  body.innerHTML = '<div class="flex aic g10 mb16"><div class="mono" style="font-size:28px;font-weight:700;color:' + (onTarget >= 7 ? 'var(--green)' : onTarget >= 5 ? 'var(--orange)' : 'var(--red)') + '">' + onTarget + '<span style="font-size:14px;color:var(--muted)">/' + kpis.length + '</span></div><div class="muted">KPIs on track</div></div>' +
+    '<div class="g4">' + kpis.map(k =>
+      '<div class="sc-kpi ' + (k.on ? 'on-target' : 'off-target') + '">' +
+        '<div class="sc-kpi-val">' + k.val + '</div>' +
+        '<div class="sc-kpi-lbl">' + k.label + '</div>' +
+        '<div class="sc-kpi-sub">' + k.sub + '</div>' +
+      '</div>'
+    ).join('') + '</div>';
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// QUOTE BUILDER
+// ═══════════════════════════════════════════════════════════════════
+let _qtItems = [];
+function newQuote() {
+  _qtItems = [];
+  ['qt-client','qt-title','qt-valid'].forEach(id => { const e = el(id); if (e) e.value = ''; });
+  if (el('qt-vat')) el('qt-vat').value = '0';
+  addLineItem(); addLineItem(); renderQuoteItems();
+  nav('quotes');
+}
+function addLineItem() {
+  _qtItems.push({ desc: '', qty: 1, rate: 0 });
+  renderQuoteItems();
+}
+function renderQuoteItems() {
+  const cont = el('qt-items'); if (!cont) return;
+  cont.innerHTML = '<div class="qt-item" style="border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:4px"><span class="muted small" style="font-size:10px">DESCRIPTION</span><span class="muted small" style="font-size:10px">QTY</span><span class="muted small" style="font-size:10px">RATE (R)</span><span></span></div>' +
+    _qtItems.map((item, i) =>
+      '<div class="qt-item">' +
+        '<input value="' + (item.desc || '') + '" placeholder="e.g. Logo Design" oninput="_qtItems[' + i + '].desc=this.value;updateQuote()"/>' +
+        '<input type="number" value="' + item.qty + '" min="1" oninput="_qtItems[' + i + '].qty=parseFloat(this.value)||1;updateQuote()" style="text-align:center"/>' +
+        '<input type="number" value="' + item.rate + '" min="0" oninput="_qtItems[' + i + '].rate=parseFloat(this.value)||0;updateQuote()"/>' +
+        '<button onclick="_qtItems.splice(' + i + ',1);renderQuoteItems();updateQuote()" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:16px;padding:2px">×</button>' +
+      '</div>'
+    ).join('');
+  updateQuote();
+}
+function updateQuote() {
+  const subtotal = _qtItems.reduce((s, item) => s + item.qty * item.rate, 0);
+  const vatPct = parseFloat(v('qt-vat')) || 0;
+  const vatAmt = subtotal * vatPct / 100;
+  const total = subtotal + vatAmt;
+  if (el('qt-subtotal')) el('qt-subtotal').textContent = rr(subtotal);
+  if (el('qt-vat-amt')) el('qt-vat-amt').textContent = rr(vatAmt);
+  if (el('qt-vat-row')) el('qt-vat-row').style.display = vatPct > 0 ? '' : 'none';
+  if (el('qt-total')) el('qt-total').textContent = rr(total);
+  // Build preview
+  const client = v('qt-client') || '[Client]';
+  const title = v('qt-title') || '[Quote Title]';
+  const valid = v('qt-valid') || '';
+  let preview = 'NTELECHY — QUOTATION\n' + '─'.repeat(40) + '\n\n';
+  preview += 'To: ' + client + '\n';
+  preview += 'Re: ' + title + '\n';
+  if (valid) preview += 'Valid until: ' + valid + '\n';
+  preview += '\n' + '─'.repeat(40) + '\n';
+  preview += 'ITEM                          QTY    RATE       TOTAL\n';
+  preview += '─'.repeat(40) + '\n';
+  _qtItems.filter(i => i.desc || i.rate).forEach(item => {
+    const tot = item.qty * item.rate;
+    const desc = (item.desc || 'Item').substring(0, 28).padEnd(28);
+    preview += desc + '  ' + String(item.qty).padStart(3) + '  ' + String('R' + item.rate.toLocaleString('en-ZA')).padStart(9) + '  ' + ('R' + tot.toLocaleString('en-ZA')) + '\n';
+  });
+  preview += '─'.repeat(40) + '\n';
+  preview += 'Subtotal:' + ' '.repeat(31) + rr(subtotal) + '\n';
+  if (vatPct > 0) preview += 'VAT (' + vatPct + '%):' + ' '.repeat(30 - vatPct.toString().length) + rr(vatAmt) + '\n';
+  preview += 'TOTAL:' + ' '.repeat(34) + rr(total) + '\n\n';
+  preview += '─'.repeat(40) + '\n';
+  preview += 'NTelechy | ntelechy.com\n';
+  preview += 'Payment: 50% deposit to confirm. Balance on delivery.\n';
+  if (el('qt-preview')) el('qt-preview').textContent = preview;
+}
+function copyQuote() {
+  const text = el('qt-preview') ? el('qt-preview').textContent : '';
+  navigator.clipboard.writeText(text).then(() => toast('✓ Quote copied to clipboard'));
+}
+function saveQuoteAsInvoice() {
+  const client = v('qt-client'); if (!client) { toast('Enter client name', true); return; }
+  const total = _qtItems.reduce((s, i) => s + i.qty * i.rate, 0);
+  const vatPct = parseFloat(v('qt-vat')) || 0;
+  const totalWithVat = total * (1 + vatPct / 100);
+  S.invoices.push({ id: Date.now(), client, type: 'Quote', desc: v('qt-title') || 'Quote', amount: totalWithVat, status: 'Sent', date: today() });
+  logAct('Quote saved: ' + client + ' ' + rr(totalWithVat));
+  save(); renderFinance(); toast('✓ Saved as invoice');
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// PRICING CALCULATOR
+// ═══════════════════════════════════════════════════════════════════
+function calcUpdate() {
+  const svcRate = parseFloat(v('calc-svc')) || 0;
+  if (svcRate > 0 && el('calc-rate')) el('calc-rate').value = svcRate;
+  const rate = parseFloat(v('calc-rate')) || 0;
+  const hours = parseFloat(v('calc-hours')) || 0;
+  const costs = parseFloat(v('calc-costs')) || 0;
+  const margin = parseFloat(v('calc-margin')) || 40;
+  const complexity = parseFloat(v('calc-complexity')) || 1;
+  const rush = parseFloat(v('calc-rush')) || 1;
+  const labour = rate * hours * complexity * rush;
+  const subtotal = labour + costs;
+  const marginAmt = subtotal * (margin / 100);
+  const recommended = subtotal + marginAmt;
+  const body = el('calc-result'); if (!body) return;
+  body.innerHTML =
+    '<div class="calc-result-row"><span class="muted">Labour (' + hours + 'h × R' + rate + ' × ' + complexity + ' complexity × ' + rush + ' rush)</span><span class="mono">' + rr(labour) + '</span></div>' +
+    '<div class="calc-result-row"><span class="muted">Direct Costs</span><span class="mono">' + rr(costs) + '</span></div>' +
+    '<div class="calc-result-row"><span class="muted">Subtotal</span><span class="mono">' + rr(subtotal) + '</span></div>' +
+    '<div class="calc-result-row"><span class="muted">Margin (' + margin + '%)</span><span class="mono" style="color:var(--green)">' + rr(marginAmt) + '</span></div>' +
+    '<div class="calc-final">' +
+      '<div class="calc-final-price">' + rr(Math.ceil(recommended / 500) * 500) + '</div>' +
+      '<div class="calc-final-lbl">Recommended Quote (rounded to nearest R500)</div>' +
+      '<div class="muted small mt8">Exact: ' + rr(Math.round(recommended)) + ' · Margin: ' + rr(marginAmt) + ' (' + margin + '%)</div>' +
+    '</div>' +
+    '<div class="fr mt14" style="gap:10px">' +
+      '<button class="btn btn-ghost btn-sm" style="flex:1" onclick="if(el(\'qt-client\'))nav(\'quotes\');toast(\'Go fill in Quote Builder\')">→ Open Quote Builder</button>' +
+      '<button class="btn btn-ac btn-sm" style="flex:1" onclick="navigator.clipboard.writeText(\'' + rr(Math.ceil(recommended / 500) * 500) + '\').then(()=>toast(\'Price copied!\'))">📋 Copy Price</button>' +
+    '</div>';
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// CAPACITY PLANNER
+// ═══════════════════════════════════════════════════════════════════
+function renderCapacity() {
+  const body = el('capacity-body'); if (!body) return;
+  const g = loadGoals();
+  const maxCap = g.capacity || 6;
+  // Group active projects by status weight
+  const activeProjs = S.projects.filter(p => p.status !== 'Complete');
+  const load = activeProjs.length;
+  const pct = Math.min(100, Math.round(load / maxCap * 100));
+  const capColor = pct >= 100 ? 'var(--red)' : pct >= 80 ? 'var(--orange)' : 'var(--green)';
+  body.innerHTML =
+    '<div class="card mb14">' +
+      '<div class="card-lbl">// Nigel\'s Current Load</div>' +
+      '<div class="flex aic g14 mt10 mb14">' +
+        '<div style="flex:1"><div class="cap-bar"><div class="cap-fill" style="width:' + pct + '%;background:' + capColor + '"></div></div></div>' +
+        '<div class="mono" style="font-size:20px;font-weight:700;color:' + capColor + '">' + load + '<span style="font-size:12px;color:var(--muted)">/' + maxCap + '</span></div>' +
+        '<div class="muted small">' + (pct >= 100 ? '🔴 At capacity' : pct >= 80 ? '🟡 Near capacity' : '🟢 Has capacity') + '</div>' +
+      '</div>' +
+      '<div class="card-lbl mb10">// Active Projects by Status</div>' +
+      (activeProjs.length ?
+        activeProjs.map(p => {
+          const days = p.dl ? Math.ceil((new Date(p.dl) - new Date()) / 864e5) : null;
+          const overdue = days !== null && days < 0;
+          return '<div class="cap-row">' +
+            '<div style="font-size:12.5px;font-weight:600;color:' + (overdue ? 'var(--red)' : 'var(--white)') + ';overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="' + p.name + '">' + p.name.substring(0, 22) + '</div>' +
+            '<div><span class="badge ' + (PC[p.status] || 'b-mu') + '">' + p.status + '</span></div>' +
+            '<div class="mono small" style="color:' + (overdue ? 'var(--red)' : 'var(--muted)') + '">' + (days !== null ? (overdue ? Math.abs(days) + 'd late' : days + 'd left') : 'No deadline') + '</div>' +
+            '<div class="mono small" style="color:var(--ac2)">' + (p.progress !== undefined ? p.progress + '%' : '—') + '</div>' +
+          '</div>';
+        }).join('') :
+        '<div class="muted small">No active projects</div>'
+      ) +
+    '</div>' +
+    '<div class="card">' +
+      '<div class="card-lbl">// Delivery Health</div>' +
+      '<div class="fr-row mt8"><span class="muted">Active projects</span><span class="bold">' + load + '</span></div>' +
+      '<div class="fr-row"><span class="muted">Overdue projects</span><span class="bold" style="color:var(--red)">' + activeProjs.filter(p => p.dl && new Date(p.dl) < new Date()).length + '</span></div>' +
+      '<div class="fr-row"><span class="muted">In review / revisions</span><span class="bold" style="color:var(--orange)">' + activeProjs.filter(p => ['Client Review','Revisions'].includes(p.status)).length + '</span></div>' +
+      '<div class="fr-row"><span class="muted">Capacity remaining</span><span class="bold" style="color:' + capColor + '">' + Math.max(0, maxCap - load) + ' slot' + (Math.max(0, maxCap - load) !== 1 ? 's' : '') + '</span></div>' +
+    '</div>';
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// RETAINER TRACKER
+// ═══════════════════════════════════════════════════════════════════
+function renderRetainers() {
+  const now = new Date();
+  // Build retainer list from clients with retainer > 0
+  const retClients = S.clients.filter(c => c.retainer > 0);
+  const mrr = retClients.reduce((s, c) => s + c.retainer, 0);
+  if (el('ret-active')) set('ret-active', retClients.length);
+  if (el('ret-mrr')) set('ret-mrr', rr(mrr));
+  // Calculate renewal dates (start date + N months, find next anniversary)
+  function nextRenewal(startDate) {
+    if (!startDate) return null;
+    const s = new Date(startDate);
+    const renewal = new Date(s);
+    while (renewal <= now) renewal.setMonth(renewal.getMonth() + 1);
+    return renewal;
+  }
+  const withDays = retClients.map(c => {
+    const renewal = nextRenewal(c.start);
+    const daysLeft = renewal ? Math.ceil((renewal - now) / 864e5) : null;
+    return { ...c, renewal, daysLeft };
+  }).sort((a, b) => (a.daysLeft || 999) - (b.daysLeft || 999));
+  const expiringSoon = withDays.filter(c => c.daysLeft !== null && c.daysLeft <= 30).length;
+  if (el('ret-expiring')) set('ret-expiring', expiringSoon);
+  const body = el('retainers-body'); if (!body) return;
+  if (!retClients.length) {
+    body.innerHTML = '<div class="empty"><div class="ei">◎</div>No retainer clients yet. Add a monthly retainer value to a client profile.</div>';
+    return;
+  }
+  body.innerHTML = withDays.map(c => {
+    const urgent = c.daysLeft !== null && c.daysLeft <= 14;
+    const warn = c.daysLeft !== null && c.daysLeft <= 30 && !urgent;
+    return '<div class="ret-row ' + (urgent ? 'expiring-soon' : warn ? 'expiring-warn' : '') + '">' +
+      '<div class="flex jb aic mb8">' +
+        '<div><div class="bold" style="font-size:13px">' + c.name + '</div>' +
+        '<div class="muted small">' + (c.contact || '') + (c.service ? ' · ' + c.service : '') + '</div></div>' +
+        '<div class="flex aic g10">' +
+          '<div class="mono" style="font-size:16px;font-weight:700;color:var(--ac2)">' + rr(c.retainer) + '<span class="muted" style="font-size:10px">/mo</span></div>' +
+          '<button class="btn btn-ghost btn-xs" onclick="openClientProfile(' + c.id + ')">View →</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="flex aic g12">' +
+        (c.start ? '<span class="muted small">Since: ' + c.start + '</span>' : '') +
+        (c.daysLeft !== null ? '<span class="muted small" style="color:' + (urgent ? 'var(--red)' : warn ? 'var(--orange)' : 'var(--muted)') + '">' + (urgent ? '⚠ ' : '') + 'Renewal in ' + c.daysLeft + ' days</span>' : '<span class="muted small">No start date set</span>') +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// STATE + RENDER HOOKS
+// ═══════════════════════════════════════════════════════════════════
+// Extend nav() to trigger new page renders
+const _origNav = nav;
+function nav(id, el_) {
+  _origNav(id, el_);
+  if (id === 'winloss') renderWinLoss();
+  if (id === 'goals') renderGoals();
+  if (id === 'scorecard') renderScorecard();
+  if (id === 'calculator') calcUpdate();
+  if (id === 'quotes') { if (!_qtItems.length) { _qtItems = [{desc:'',qty:1,rate:0},{desc:'',qty:1,rate:0}]; renderQuoteItems(); } }
+  if (id === 'capacity') renderCapacity();
+  if (id === 'retainers') renderRetainers();
+}
+
 </script>
 </body>
 </html>
