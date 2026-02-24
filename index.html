@@ -1358,7 +1358,7 @@ window.onload=()=>{
 };
 
 function load(){try{const d=localStorage.getItem("nt_os_v6");if(d)Object.assign(S,JSON.parse(d));}catch(e){}}
-function save(){try{localStorage.setItem("nt_os_v6",JSON.stringify(S));}catch(e){}}
+function _saveLocal(){try{localStorage.setItem("nt_os_v6",JSON.stringify(S));}catch(e){}}
 
 const PM={
   dashboard:{title:"Dashboard",btn:"+ Add Deal",act:()=>openM("m-deal")},
@@ -3153,9 +3153,8 @@ function startPolling(){
 }
 
 // Override save() to push to cloud after every local save
-const _localSave=save;
 function save(){
-  _localSave();
+  _saveLocal();
   if(_syncEnabled){
     clearTimeout(window._cloudDebounce);
     window._cloudDebounce=setTimeout(saveToCloud,700);
