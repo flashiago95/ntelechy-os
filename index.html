@@ -484,7 +484,7 @@ input[type=range]::-webkit-slider-thumb{width:14px;height:14px;border-radius:50%
     <button class="hamburger" id="hamburger" onclick="toggleSidebar()" aria-label="Menu">&#9776;</button>
     <div class="pg-title" id="pgTitle">Dashboard</div>
     <div class="tb-r">
-      <div class="date-chip" id="dateChip"></div>
+      <div id="sync-indicator" style="font-size:10.5px;font-weight:600;letter-spacing:.3px;color:var(--muted);white-space:nowrap;padding:4px 8px;background:var(--bg3);border-radius:4px;border:1px solid var(--border)">◌ Connecting...</div><div class="date-chip" id="dateChip"></div>
       <div style="display:flex;gap:6px;align-items:center">
         <button class="btn btn-ghost btn-sm" onclick="exportData()" title="Export all data as JSON backup">&#x2B07; Export</button>
         <label class="btn btn-ghost btn-sm" style="cursor:pointer;margin:0" title="Import data from JSON backup">&#x2B06; Import<input type="file" id="import-file" accept=".json" onchange="importData(event)" style="display:none"/></label>
@@ -1352,7 +1352,9 @@ window.onload=()=>{
   load();
   document.querySelectorAll(".ni").forEach(n=>n.addEventListener("click",()=>nav(n.dataset.page,n)));
   document.querySelectorAll(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o)o.classList.remove("open");}));
-  buildMonthSel(); render(); buildSOPs(); eTab("sme",document.querySelector("#etabs .tab"));
+  buildMonthSel(); buildSOPs(); eTab("sme",document.querySelector("#etabs .tab"));
+  render();
+  initSupabase();
 };
 
 function load(){try{const d=localStorage.getItem("nt_os_v6");if(d)Object.assign(S,JSON.parse(d));}catch(e){}}
@@ -3045,6 +3047,127 @@ function nav(id,el_){
   else if(id==='quotes'){if(!_qtItems.length){_qtItems=[{desc:'',qty:1,rate:0},{desc:'',qty:1,rate:0}];renderQuoteItems();}}
   else if(id==='capacity')renderCapacity();
   else if(id==='retainers')renderRetainers();
+}
+
+
+// ═══════════════════════════════════════════════════════════════════
+// SUPABASE REAL-TIME SYNC
+// Both Nigel and Peter see changes within 8 seconds automatically
+// ═══════════════════════════════════════════════════════════════════
+const SB_URL="https://fpzonhnkahppvrygwilh.supabase.co";
+const SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZwem9uaG5rYWhwcHZyeWd3aWxoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE5NjMwMjYsImV4cCI6MjA4NzUzOTAyNn0.5mo8pefwQgNRnG7hxQOUwEXGzBlYnPoCeFVtg53ENoI";
+
+let _syncEnabled=false,_syncing=false,_pollInterval=null,_lastUpdatedAt=null;
+let _whoami=localStorage.getItem("nt_user")||"";
+
+function initUser(){
+  if(!_whoami){
+    const name=prompt("Who are you?\nType: Nigel   or   Peter");
+    _whoami=(name&&name.trim())?name.trim():"Team";
+    localStorage.setItem("nt_user",_whoami);
+  }
+  const ind=document.getElementById("sync-indicator");
+  if(ind)ind.title="Logged in as: "+_whoami;
+}
+
+async function sbFetch(method,path,body){
+  try{
+    const opts={method,headers:{"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json","Prefer":method==="PATCH"?"return=minimal":"return=representation"}};
+    if(body)opts.body=JSON.stringify(body);
+    const r=await fetch(SB_URL+path,opts);
+    if(!r.ok){console.error("SB error:",r.status,await r.text());return null;}
+    const t=await r.text();return t?JSON.parse(t):null;
+  }catch(e){console.error("SB fetch:",e.message);return null;}
+}
+
+function showSyncStatus(status,detail){
+  const ind=document.getElementById("sync-indicator");if(!ind)return;
+  const map={
+    loading:{t:"⟳ Loading...",c:"var(--orange)"},
+    saving: {t:"⟳ Saving...", c:"var(--orange)"},
+    saved:  {t:"✓ Synced",    c:"var(--green)"},
+    loaded: {t:"✓ Synced",    c:"var(--green)"},
+    error:  {t:"✗ Offline",   c:"var(--red)"},
+    ok:     {t:"✓ "+_whoami,  c:"var(--muted)"}
+  };
+  const s=map[status]||map.ok;
+  ind.textContent=s.t+(detail?" · "+detail:"");
+  ind.style.color=s.c;
+  if(status==="saved"||status==="loaded"){
+    setTimeout(()=>{showSyncStatus("ok");},2500);
+  }
+}
+
+async function saveToCloud(){
+  if(_syncing)return;_syncing=true;
+  showSyncStatus("saving");
+  try{
+    await sbFetch("PATCH",
+      "/rest/v1/os_data?id=eq.ntelechy",
+      {data:S,updated_at:new Date().toISOString(),updated_by:_whoami}
+    );
+    showSyncStatus("saved");
+  }catch(e){showSyncStatus("error");}
+  finally{_syncing=false;}
+}
+
+async function loadFromCloud(){
+  showSyncStatus("loading");
+  const res=await sbFetch("GET","/rest/v1/os_data?id=eq.ntelechy&select=data,updated_at,updated_by");
+  if(res&&res.length>0&&res[0].data&&Object.keys(res[0].data).length>0){
+    const remote=res[0].data;
+    ["deals","projects","invoices","expenses","monMeetings","friMeetings",
+     "tasks","proposals","referrals","health","posts","clients","winloss","activity"]
+    .forEach(k=>{if(remote[k]!==undefined)S[k]=remote[k];});
+    render();
+    const by=res[0].updated_by||"team";
+    _lastUpdatedAt=res[0].updated_at;
+    showSyncStatus("loaded",by);
+    return true;
+  }else{
+    // No cloud data yet — push local up
+    await saveToCloud();
+    return false;
+  }
+}
+
+async function pollForChanges(){
+  try{
+    const res=await sbFetch("GET","/rest/v1/os_data?id=eq.ntelechy&select=updated_at,updated_by");
+    if(res&&res.length>0){
+      const remoteAt=res[0].updated_at,remoteBy=res[0].updated_by;
+      if(_lastUpdatedAt&&remoteAt!==_lastUpdatedAt&&remoteBy!==_whoami){
+        _lastUpdatedAt=remoteAt;
+        await loadFromCloud();
+        toast("🔄 "+remoteBy+" updated — synced!");
+      }else{
+        _lastUpdatedAt=remoteAt;
+      }
+    }
+  }catch(e){}
+}
+
+function startPolling(){
+  if(_pollInterval)clearInterval(_pollInterval);
+  _pollInterval=setInterval(pollForChanges,8000);
+}
+
+// Override save() to push to cloud after every local save
+const _localSave=save;
+function save(){
+  _localSave();
+  if(_syncEnabled){
+    clearTimeout(window._cloudDebounce);
+    window._cloudDebounce=setTimeout(saveToCloud,700);
+  }
+}
+
+async function initSupabase(){
+  _syncEnabled=true;
+  initUser();
+  await loadFromCloud();
+  startPolling();
+  console.log("NTelechy OS — cloud sync active. User:",_whoami);
 }
 
 </script>
